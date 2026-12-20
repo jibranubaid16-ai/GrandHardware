@@ -3384,3 +3384,266 @@ h1, h2, h3, h4 {
     width: 100%;
   }
 }
+
+/* ==========================================================================
+   Redesigned Business Highlights Strip (About Page — 3 Distinctive Cards)
+   ========================================================================== */
+
+.highlights-section {
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+  padding: 76px 0;
+}
+
+.highlights-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 36px;
+}
+
+.highlights-head h2 {
+  font-size: clamp(26px, 3.2vw, 38px);
+  margin: 0;
+}
+
+.highlights-head p:not(.eyebrow) {
+  margin: 0;
+  max-width: 440px;
+  color: var(--muted);
+  font-size: 14.5px;
+}
+
+.highlights-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  align-items: stretch;
+}
+
+.highlight-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 32px 28px 30px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+.highlight-card:hover {
+  transform: translateY(-4px);
+}
+
+/* Card 1: Crisp Architectural White + Warm Copper Left Rule */
+.highlight-card--light {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+}
+
+.highlight-card--light:hover {
+  border-color: var(--slate-300);
+  border-left-color: var(--accent);
+  box-shadow: var(--shadow-md);
+}
+
+/* Card 2: Signature Anodized Charcoal Centerpiece + Bronze-Gold Top Rule */
+.highlight-card--charcoal {
+  background:
+    linear-gradient(155deg, #212832 0%, #14181e 72%);
+  border: 1px solid #2d3744;
+  border-top: 4px solid var(--accent-light);
+  color: var(--white);
+  box-shadow: var(--shadow-lg);
+}
+
+.highlight-card--charcoal::after {
+  content: "";
+  position: absolute;
+  top: -60px;
+  right: -60px;
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(232, 166, 102, 0.16), transparent 70%);
+  pointer-events: none;
+}
+
+.highlight-card--charcoal:hover {
+  border-color: var(--accent-light);
+}
+
+/* Card 3: Brushed Metallic Silver Surface + Slate Left Rule */
+.highlight-card--silver {
+  background: linear-gradient(160deg, #f1f4f7 0%, #e4e9ee 100%);
+  border: 1px solid #cbd3dc;
+  border-left: 4px solid var(--slate-800);
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+}
+
+.highlight-card--silver:hover {
+  border-color: var(--slate-500);
+  border-left-color: var(--slate-950);
+  box-shadow: var(--shadow-md);
+}
+
+.highlight-top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 26px;
+}
+
+.highlight-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  border-radius: var(--radius-md);
+  flex: none;
+}
+
+.highlight-card--light .highlight-icon {
+  background: var(--accent-tint);
+  color: var(--accent);
+  border: 1px solid var(--accent-border);
+}
+
+.highlight-card--charcoal .highlight-icon {
+  background: rgba(232, 166, 102, 0.14);
+  color: var(--accent-light);
+  border: 1px solid rgba(232, 166, 102, 0.35);
+}
+
+.highlight-card--silver .highlight-icon {
+  background: var(--slate-950);
+  color: var(--white);
+  border: 1px solid var(--slate-800);
+}
+
+.highlight-index {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  user-select: none;
+}
+
+.highlight-card--light .highlight-index {
+  color: #e6eaef;
+}
+
+.highlight-card--charcoal .highlight-index {
+  color: rgba(255, 255, 255, 0.12);
+}
+
+.highlight-card--silver .highlight-index {
+  color: rgba(20, 24, 30, 0.13);
+}
+
+.highlight-value {
+  position: relative;
+  z-index: 1;
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(34px, 3.6vw, 46px);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  margin-bottom: 8px;
+}
+
+.highlight-card--light .highlight-value,
+.highlight-card--silver .highlight-value {
+  color: var(--ink);
+}
+
+.highlight-card--charcoal .highlight-value {
+  color: var(--accent-light);
+}
+
+.highlight-label {
+  position: relative;
+  z-index: 1;
+  display: block;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid;
+}
+
+.highlight-card--light .highlight-label {
+  color: var(--accent);
+  border-bottom-color: var(--line);
+}
+
+.highlight-card--charcoal .highlight-label {
+  color: var(--white);
+  border-bottom-color: rgba(255, 255, 255, 0.14);
+}
+
+.highlight-card--silver .highlight-label {
+  color: var(--slate-800);
+  border-bottom-color: rgba(20, 24, 30, 0.14);
+}
+
+.highlight-desc {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.highlight-card--light .highlight-desc,
+.highlight-card--silver .highlight-desc {
+  color: var(--muted);
+}
+
+.highlight-card--charcoal .highlight-desc {
+  color: var(--slate-300);
+}
+
+@media (max-width: 960px) {
+  .highlights-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .highlight-card--charcoal {
+    grid-column: 1 / -1;
+    order: -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .highlights-section {
+    padding: 56px 0;
+  }
+
+  .highlights-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .highlight-card--charcoal {
+    order: 0;
+  }
+
+  .highlight-card {
+    padding: 26px 22px;
+  }
+}

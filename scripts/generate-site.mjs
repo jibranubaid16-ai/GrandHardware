@@ -1224,11 +1224,52 @@ ${buildHeader("about")}
       </div>
     </section>
 
-    <section class="section section--alt">
-      <div class="container stat-row">
-        <div class="stat-tile"><strong>500+</strong><span>Products in range</span></div>
-        <div class="stat-tile"><strong>Since 1990</strong><span>Serving Kolkata</span></div>
-        <div class="stat-tile"><strong>Pan-India</strong><span>Delivery support</span></div>
+    <section class="highlights-section" aria-label="Business highlights">
+      <div class="container">
+        <div class="highlights-head">
+          <div>
+            <p class="eyebrow">At a Glance</p>
+            <h2>Built on range, trust &amp; reach.</h2>
+          </div>
+          <p>Core strengths carried forward from Grand Hardware&rsquo;s established Grant Street trade counter.</p>
+        </div>
+        <div class="highlights-grid">
+          <article class="highlight-card highlight-card--light">
+            <div class="highlight-top">
+              <span class="highlight-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+              </span>
+              <span class="highlight-index" aria-hidden="true">01</span>
+            </div>
+            <strong class="highlight-value">500+</strong>
+            <span class="highlight-label">Products in Range</span>
+            <p class="highlight-desc">Aluminium sections, window &amp; door profiles, channels, angles and matching hardware fittings.</p>
+          </article>
+
+          <article class="highlight-card highlight-card--charcoal">
+            <div class="highlight-top">
+              <span class="highlight-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="m9 16 2 2 4-4"/></svg>
+              </span>
+              <span class="highlight-index" aria-hidden="true">02</span>
+            </div>
+            <strong class="highlight-value">Since 1990</strong>
+            <span class="highlight-label">Serving Kolkata</span>
+            <p class="highlight-desc">Established at 37 Grant Street, Dharmatala &mdash; authorised dealer of ALOM Extrusions Limited.</p>
+          </article>
+
+          <article class="highlight-card highlight-card--silver">
+            <div class="highlight-top">
+              <span class="highlight-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>
+              </span>
+              <span class="highlight-index" aria-hidden="true">03</span>
+            </div>
+            <strong class="highlight-value">Pan-India</strong>
+            <span class="highlight-label">Delivery Support</span>
+            <p class="highlight-desc">Retail and bulk wholesale dispatch assistance across Kolkata, West Bengal and India.</p>
+          </article>
+        </div>
       </div>
     </section>
 

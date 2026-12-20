@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Grand Hardware GH monogram">
+  <defs>
+    <linearGradient id="gh-charcoal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2B333D"/>
+      <stop offset="100%" stop-color="#1B2128"/>
+    </linearGradient>
+    <linearGradient id="gh-silver" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E2E7EC"/>
+      <stop offset="100%" stop-color="#A5B0BC"/>
+    </linearGradient>
+    <linearGradient id="gh-rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D2DAE2"/>
+      <stop offset="100%" stop-color="#AAB5C0"/>
+    </linearGradient>
+    <linearGradient id="gh-orange" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E96D16"/>
+      <stop offset="100%" stop-color="#C9550A"/>
+    </linearGradient>
+  </defs>
+  <polygon points="8,6.5 31.5,6.5 31.5,18.5 13.5,18.5 13.5,45.5 20.5,45.5 20.5,37.5 15.5,37.5 15.5,26.5 31.5,26.5 31.5,57.5 8,57.5 1.5,51 1.5,13" fill="url(#gh-rim)"/>
+  <polygon points="9,8.5 29.5,8.5 29.5,16.5 11.5,16.5 11.5,47.5 22.5,47.5 22.5,35.5 17.5,35.5 17.5,28.5 29.5,28.5 29.5,55.5 9,55.5 3.5,50 3.5,14" fill="url(#gh-charcoal)"/>
+  <rect x="17.5" y="28" width="12" height="8" fill="url(#gh-orange)"/>
+  <rect x="34" y="6.5" width="11" height="51" fill="#1C222A"/>
+  <rect x="35.8" y="8.5" width="7.4" height="47" fill="url(#gh-silver)"/>
+  <polygon points="51.5,6.5 56.5,6.5 62.5,12.5 62.5,51.5 56.5,57.5 51.5,57.5" fill="#1C222A"/>
+  <polygon points="53.3,8.5 55.7,8.5 60.7,13.5 60.7,50.5 55.7,55.5 53.3,55.5" fill="url(#gh-silver)"/>
+  <rect x="34" y="26.5" width="28.5" height="11" fill="#1C222A"/>
+  <rect x="35.8" y="28" width="24.9" height="8" fill="url(#gh-orange)"/>
+</svg>

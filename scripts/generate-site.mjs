@@ -72,9 +72,11 @@ ${extraMeta}
   <meta name="geo.placename" content="Kolkata">
 
   <!-- Icons & Manifest -->
-  <link rel="icon" type="image/png" sizes="32x32" href="${base}assets/icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="${base}assets/icons/favicon-16.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="${base}assets/icons/apple-touch-icon.png">
+  <link rel="icon" href="${base}favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="${base}favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="${base}favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="${base}favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="${base}apple-touch-icon.png">
   <link rel="manifest" href="${base}site.webmanifest">
 
   <!-- Fonts -->

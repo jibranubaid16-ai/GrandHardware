@@ -18,6 +18,35 @@ document.querySelectorAll('[data-current-year]').forEach((el) => {
   el.textContent = String(new Date().getFullYear());
 });
 
+// Fast architectural brand intro overlay (once per session, respects reduced motion)
+const ghIntro = document.getElementById('ghIntro');
+if (ghIntro) {
+  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let alreadySeen = false;
+  try {
+    alreadySeen = sessionStorage.getItem('gh_intro_seen') === '1';
+  } catch (e) {}
+
+  const dismissIntro = () => {
+    if (ghIntro.classList.contains('is-leaving')) return;
+    ghIntro.classList.add('is-leaving');
+    try {
+      sessionStorage.setItem('gh_intro_seen', '1');
+    } catch (e) {}
+    setTimeout(() => ghIntro.remove(), 480);
+  };
+
+  if (prefersReduced || alreadySeen) {
+    ghIntro.remove();
+  } else {
+    document.getElementById('ghIntroSkip')?.addEventListener('click', dismissIntro);
+    ghIntro.addEventListener('click', (e) => {
+      if (e.target === ghIntro) dismissIntro();
+    });
+    setTimeout(dismissIntro, 1550);
+  }
+}
+
 // Accessible mobile navigation
 const menuButton = document.querySelector('.menu-button');
 const mainNav = document.querySelector('.nav');

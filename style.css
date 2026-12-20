@@ -696,13 +696,13 @@ h1, h2, h3, h4 {
 .trust-item strong {
   display: block;
   font-family: var(--font-display);
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 700;
   color: var(--accent-light);
   letter-spacing: -0.02em;
 }
 
-.trust-item span {
+.trust-item div span {
   display: block;
   margin-top: 4px;
   color: var(--slate-300);
@@ -3645,5 +3645,230 @@ h1, h2, h3, h4 {
 
   .highlight-card {
     padding: 26px 22px;
+  }
+}
+
+/* ==========================================================================
+   Architectural Brand Intro Screen (Once per session, non-blocking for SEO)
+   ========================================================================== */
+
+.gh-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 1500;
+  display: grid;
+  place-items: center;
+  padding: 28px;
+  background:
+    radial-gradient(circle at 18% 20%, rgba(232, 166, 102, 0.14), transparent 36%),
+    radial-gradient(circle at 84% 80%, rgba(255, 255, 255, 0.06), transparent 32%),
+    linear-gradient(155deg, #1d242d 0%, #11151b 100%);
+  color: var(--white);
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.45s ease;
+  animation: intro-failsafe 0.45s 3.5s ease forwards;
+}
+
+@keyframes intro-failsafe {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+.gh-intro::before {
+  content: "";
+  position: absolute;
+  inset: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-md);
+  pointer-events: none;
+}
+
+.gh-intro::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 54px 54px;
+  mask-image: radial-gradient(circle at 50% 50%, #000 0%, transparent 72%);
+  pointer-events: none;
+}
+
+.gh-intro.is-leaving {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.gh-intro-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 580px;
+}
+
+.gh-intro-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 96px;
+  height: 96px;
+  margin-bottom: 24px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(232, 166, 102, 0.35);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.35);
+  animation: intro-rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.gh-intro-mark img {
+  width: 62px;
+  height: 62px;
+  display: block;
+}
+
+.gh-intro-eyebrow {
+  margin: 0 0 10px;
+  color: var(--accent-light);
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  animation: intro-rise 0.55s 0.08s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.gh-intro-title {
+  margin: 0;
+  color: var(--white);
+  font-family: var(--font-display);
+  font-size: clamp(32px, 6vw, 56px);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  animation: intro-rise 0.6s 0.14s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.gh-intro-title span {
+  color: var(--accent-light);
+}
+
+.gh-intro-sub {
+  margin: 14px 0 0;
+  color: var(--slate-300);
+  font-size: 15px;
+  letter-spacing: 0.01em;
+  animation: intro-rise 0.6s 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.gh-intro-bar {
+  width: min(240px, 70vw);
+  height: 3px;
+  margin-top: 30px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.gh-intro-bar span {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--accent), var(--accent-light));
+  animation: intro-progress 1.45s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.gh-intro-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.gh-intro-skip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--white);
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background var(--transition), border-color var(--transition);
+}
+
+.gh-intro-skip:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+@keyframes intro-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes intro-progress {
+  to {
+    width: 100%;
+  }
+}
+
+/* Homepage Trust Strip Icon Polish */
+.trust-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.trust-item-icon {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-top: 0 !important;
+  border-radius: var(--radius-sm);
+  background: rgba(232, 166, 102, 0.12);
+  color: var(--accent-light) !important;
+  border: 1px solid rgba(232, 166, 102, 0.3);
+  flex: none;
+}
+
+.trust-item-icon svg {
+  display: block;
+}
+
+.gh-intro-loading-label {
+  margin: 10px 0 0;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--slate-400);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gh-intro {
+    display: none !important;
   }
 }

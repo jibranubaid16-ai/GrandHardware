@@ -2953,15 +2953,25 @@ h1, h2, h3, h4 {
   font-size: 14px;
 }
 
-/* Lightweight Animated 3D Mascot Companion (Bottom-Left) */
+/* Lightweight Animated 3D Mascot Companion (Bottom-Right, Zero Hero Overlap) */
 .gh-mascot {
   position: fixed;
-  left: 18px;
-  bottom: 18px;
+  right: 18px;
+  bottom: 76px;
   z-index: 88;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: flex-end;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.gh-mascot.is-collapsed-mobile {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.gh-mascot.is-collapsed-mobile .gh-mascot-wrap {
   pointer-events: none;
 }
 
@@ -2982,13 +2992,13 @@ h1, h2, h3, h4 {
   border: 0;
   background: transparent;
   cursor: pointer;
-  filter: drop-shadow(0 8px 16px rgba(20, 24, 30, 0.24));
+  filter: drop-shadow(0 8px 16px rgba(20, 24, 30, 0.28));
   animation: mascot-float 3.8s ease-in-out infinite;
   transform-origin: center bottom;
 }
 
 .gh-mascot-btn img {
-  width: 74px;
+  width: 62px;
   height: auto;
   display: block;
 }
@@ -2996,14 +3006,14 @@ h1, h2, h3, h4 {
 .gh-mascot-hide {
   position: absolute;
   top: -4px;
-  right: -6px;
-  width: 24px;
-  height: 24px;
+  left: -6px;
+  width: 22px;
+  height: 22px;
   border: 1px solid var(--slate-300);
   border-radius: 50%;
   background: var(--white);
   color: var(--ink);
-  font-size: 14px;
+  font-size: 13px;
   line-height: 1;
   font-weight: 700;
   cursor: pointer;
@@ -3133,11 +3143,11 @@ h1, h2, h3, h4 {
   }
 
   .gh-mascot {
-    left: 12px;
-    bottom: 12px;
+    right: 12px;
+    bottom: 76px;
   }
 
   .gh-mascot-btn img {
-    width: 56px;
+    width: 50px;
   }
 }

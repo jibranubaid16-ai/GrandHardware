@@ -226,6 +226,20 @@ if (mascotWidget) {
     } catch (e) {}
   });
 
+  // On narrow screens, reveal mascot cleanly only after scrolling past initial hero fold
+  const syncMascotVisibility = () => {
+    const isNarrow = window.innerWidth <= 1024;
+    const isPanelOpen = mascotPanel && !mascotPanel.hidden;
+    if (isNarrow && window.scrollY < 220 && !isPanelOpen) {
+      mascotWidget.classList.add('is-collapsed-mobile');
+    } else {
+      mascotWidget.classList.remove('is-collapsed-mobile');
+    }
+  };
+  window.addEventListener('scroll', syncMascotVisibility, { passive: true });
+  window.addEventListener('resize', syncMascotVisibility, { passive: true });
+  syncMascotVisibility();
+
   document.addEventListener('click', (event) => {
     if (mascotPanel && !mascotPanel.hidden && !event.target.closest('#ghMascot')) {
       closeMascotPanel();

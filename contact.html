@@ -87,7 +87,10 @@
             "name": "India"
           }
         ],
-        "hasMap": "https://www.google.com/maps/search/?api=1&query=Grand+Hardware+37+Grant+Street+Kolkata+700013"
+        "hasMap": "https://www.google.com/maps/search/?api=1&query=Grand+Hardware+37+Grant+Street+Kolkata+700013",
+        "sameAs": [
+          "https://share.google/FyhdFIi80wvkYeMtG"
+        ]
       },
       {
         "@type": "BreadcrumbList",
@@ -142,9 +145,9 @@
       </button>
       <nav class="nav" id="main-nav" aria-label="Main navigation">
         <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
         <a href="products.html">Products</a>
-        <a href="about.html">About</a>
-        <a href="reviews.html">Reviews</a>
+        <a href="reviews.html">Google Reviews</a>
         <a class="active" aria-current="page" href="contact.html">Contact</a>
         <a class="nav-cta" href="contact.html#inquiry">Get a Quote</a>
       </nav>
@@ -193,7 +196,7 @@
           <iframe class="map-embed" title="Grand Hardware location at 37 Grant Street, Kolkata" src="https://www.google.com/maps?q=37%20Grant%20Street%2C%20Kolkata%2C%20West%20Bengal%20700013&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
           <p class="review-note">Map not loading? <a href="https://www.google.com/maps/search/?api=1&query=Grand+Hardware+37+Grant+Street+Kolkata+700013" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600">Open directions in Google Maps &rarr;</a></p>
         </div>
-        <div style="margin-top:0">
+        <div>
           <div class="contact-form-wrap" id="inquiry" style="margin-top:0">
             <h3>Request a Quote</h3>
             <p>Tell us what aluminium profiles or hardware fittings you need and send directly via WhatsApp or email.</p>
@@ -249,19 +252,19 @@
           <h3>Quick Links</h3>
           <ul class="footer-links">
             <li><a href="index.html">Home</a></li>
-            <li><a href="products.html">Product Catalog</a></li>
             <li><a href="about.html">About Us</a></li>
-            <li><a href="reviews.html">Google Reviews</a></li>
-            <li><a href="contact.html">Contact &amp; Quote</a></li>
+            <li><a href="products.html">Products Catalog</a></li>
+            <li><a href="https://share.google/FyhdFIi80wvkYeMtG" target="_blank" rel="noopener">Google Reviews</a></li>
+            <li><a href="contact.html">Contact &amp; Enquiry</a></li>
           </ul>
         </div>
         <div>
-          <h3>Categories</h3>
+          <h3>Product Range</h3>
           <ul class="footer-links">
             <li><a href="products.html?category=Aluminium%20Sections">Aluminium Sections</a></li>
             <li><a href="products.html?category=Door%20%26%20Window%20Profiles">Door &amp; Window Profiles</a></li>
             <li><a href="products.html?category=Hardware%20Fittings">Hardware Fittings</a></li>
-            <li><a href="contact.html#inquiry">Bulk &amp; Wholesale Enquiries</a></li>
+            <li><a href="contact.html#inquiry">Bulk &amp; Wholesale Orders</a></li>
           </ul>
         </div>
         <div>
@@ -281,6 +284,25 @@
     </div>
   </footer>
   <button id="scrollToTopBtn" class="scroll-top-btn" type="button" aria-label="Scroll to top">&uarr;</button>
+  <aside class="gh-mascot" id="ghMascot" aria-label="Grand Hardware guide">
+    <div class="gh-mascot-panel" id="ghMascotPanel" hidden>
+      <button class="gh-mascot-panel-close" id="ghMascotPanelClose" type="button" aria-label="Close guide panel">&times;</button>
+      <h4>Grand Hardware Guide</h4>
+      <p>Fill out the quote form for instant WhatsApp or email formatting — we're happy to help with quantities.</p>
+      <div class="gh-mascot-links">
+        <a href="products.html"><span>Browse Products</span><span aria-hidden="true">&rarr;</span></a>
+        <a href="https://wa.me/918240522314" target="_blank" rel="noopener"><span>WhatsApp Enquiry</span><span aria-hidden="true">&rarr;</span></a>
+        <a href="https://share.google/FyhdFIi80wvkYeMtG" target="_blank" rel="noopener"><span>Google Reviews</span><span aria-hidden="true">&rarr;</span></a>
+        <a href="contact.html#inquiry"><span>Contact / Store</span><span aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
+    <div class="gh-mascot-wrap">
+      <button class="gh-mascot-btn" id="ghMascotToggle" type="button" aria-expanded="false" aria-controls="ghMascotPanel" aria-label="Open Grand Hardware quick guide">
+        <img src="assets/images/gh-mascot.webp" width="165" height="222" alt="Grand Hardware 3D guide mascot holding an aluminium L-angle" loading="lazy" decoding="async">
+      </button>
+      <button class="gh-mascot-hide" id="ghMascotHide" type="button" aria-label="Hide guide mascot" title="Hide mascot">&times;</button>
+    </div>
+  </aside>
   <script src="script.js"></script>
 </body>
 </html>

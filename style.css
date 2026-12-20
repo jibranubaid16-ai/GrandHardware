@@ -2365,3 +2365,779 @@ h1, h2, h3, h4 {
     align-items: flex-start;
   }
 }
+
+/* ==========================================================================
+   Agency Editorial Redesign — Homepage Showcase & Distinctive Catalog
+   ========================================================================== */
+
+/* Editorial Hero Showcase (Architectural Facade + Real Storefront Inset) */
+.hero-editorial {
+  position: relative;
+  display: grid;
+  gap: 14px;
+}
+
+.hero-facade {
+  position: relative;
+  overflow: hidden;
+  margin: 0;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: var(--slate-900);
+  box-shadow: var(--shadow-lg);
+}
+
+.hero-facade img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  display: block;
+}
+
+.hero-inset-row {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 14px;
+}
+
+.hero-inset-card {
+  position: relative;
+  overflow: hidden;
+  margin: 0;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: var(--slate-900);
+}
+
+.hero-inset-card img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+.hero-facade figcaption,
+.hero-inset-card figcaption {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  padding: 26px 14px 10px;
+  background: linear-gradient(to top, rgba(12, 16, 22, 0.9), transparent);
+  color: var(--white);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* Editorial Gallery Mosaic (Homepage Visual Storytelling) */
+.mosaic-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.65fr;
+  gap: 18px;
+  margin-top: 34px;
+}
+
+.mosaic-main,
+.mosaic-sub {
+  position: relative;
+  overflow: hidden;
+  margin: 0;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line-dark);
+  background: var(--slate-900);
+}
+
+.mosaic-main img {
+  width: 100%;
+  height: 100%;
+  min-height: 360px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.mosaic-side {
+  display: grid;
+  gap: 18px;
+}
+
+.mosaic-sub img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.mosaic-main:hover img,
+.mosaic-sub:hover img {
+  transform: scale(1.03);
+}
+
+.mosaic-main figcaption,
+.mosaic-sub figcaption {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  padding: 36px 20px 16px;
+  background: linear-gradient(to top, rgba(12, 16, 22, 0.9), transparent);
+  color: var(--white);
+}
+
+.mosaic-main figcaption strong,
+.mosaic-sub figcaption strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 16px;
+  letter-spacing: -0.01em;
+}
+
+.mosaic-main figcaption span,
+.mosaic-sub figcaption span {
+  display: block;
+  font-size: 12.5px;
+  color: var(--slate-300);
+  margin-top: 2px;
+}
+
+/* Numbered Editorial Pillars (Replaces Generic Icon Boxes) */
+.editorial-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  margin-top: 44px;
+  padding-top: 34px;
+  border-top: 1px solid var(--line-dark);
+}
+
+.pillar-num {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent-light);
+  letter-spacing: 0.1em;
+  margin-bottom: 10px;
+}
+
+.editorial-pillars h3 {
+  color: var(--white);
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+.editorial-pillars p {
+  margin: 0;
+  color: var(--slate-300);
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+
+/* Dual Story Photos (Homepage About Split) */
+.story-photos {
+  display: grid;
+  gap: 16px;
+}
+
+.story-photo-main {
+  overflow: hidden;
+  margin: 0;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line);
+  background: var(--white);
+  box-shadow: var(--shadow-md);
+}
+
+.story-photo-main img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.story-photo-strip {
+  overflow: hidden;
+  margin: 0;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  background: var(--white);
+}
+
+.story-photo-strip img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 800 / 320;
+  object-fit: cover;
+}
+
+.story-photo-main figcaption,
+.story-photo-strip figcaption {
+  padding: 10px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+/* Products Page — Asymmetric Editorial Category Bento */
+.category-bento {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 18px;
+}
+
+.bento-feature,
+.bento-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line);
+  text-decoration: none;
+  color: var(--white);
+  background: var(--slate-950);
+  box-shadow: var(--shadow-md);
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+.bento-feature {
+  min-height: 410px;
+}
+
+.bento-stack {
+  display: grid;
+  gap: 18px;
+}
+
+.bento-tile {
+  min-height: 196px;
+}
+
+.bento-feature img,
+.bento-tile img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.bento-feature::after,
+.bento-tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(16, 20, 26, 0.92) 8%, rgba(16, 20, 26, 0.42) 56%, rgba(16, 20, 26, 0.14) 100%);
+}
+
+.bento-feature:hover,
+.bento-tile:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-light);
+  box-shadow: var(--shadow-lg);
+}
+
+.bento-feature:hover img,
+.bento-tile:hover img {
+  transform: scale(1.04);
+}
+
+.bento-content {
+  position: relative;
+  z-index: 2;
+  padding: 28px;
+}
+
+.bento-kicker {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-light);
+  margin-bottom: 8px;
+}
+
+.bento-content h2,
+.bento-content h3 {
+  color: var(--white);
+  margin-bottom: 8px;
+}
+
+.bento-feature .bento-content h2 {
+  font-size: clamp(26px, 2.8vw, 36px);
+}
+
+.bento-tile .bento-content h3 {
+  font-size: 23px;
+}
+
+.bento-content p {
+  margin: 0 0 14px;
+  color: var(--slate-200);
+  font-size: 14px;
+  max-width: 440px;
+}
+
+.bento-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--white);
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 600;
+  border-bottom: 2px solid var(--accent-light);
+  padding-bottom: 3px;
+}
+
+/* Products Page — Swiss Horizontal Spec-Row Catalog Grid */
+.catalog-group {
+  padding-top: 56px;
+}
+
+.catalog-group:first-child {
+  padding-top: 0;
+}
+
+.catalog-group-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding-bottom: 16px;
+  margin-bottom: 24px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.catalog-group-head h2 {
+  font-size: clamp(24px, 3vw, 32px);
+}
+
+.catalog-group-head span {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.spec-row-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.spec-item-card {
+  display: grid;
+  grid-template-columns: 168px 1fr;
+  overflow: hidden;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
+}
+
+.spec-item-card:hover {
+  border-color: var(--slate-400);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.spec-item-media {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: var(--slate-100);
+  border-right: 1px solid var(--line);
+}
+
+.spec-item-media img {
+  width: 100%;
+  height: 100%;
+  min-height: 168px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s ease;
+}
+
+.spec-item-card:hover .spec-item-media img {
+  transform: scale(1.05);
+}
+
+.spec-item-body {
+  display: flex;
+  flex-direction: column;
+  padding: 18px 20px;
+}
+
+.spec-item-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.spec-index {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--slate-400);
+}
+
+.spec-item-meta .card-category {
+  margin-bottom: 0;
+}
+
+.spec-item-body h3 {
+  font-size: 18px;
+  margin-bottom: 6px;
+}
+
+.spec-item-body h3 a {
+  text-decoration: none;
+}
+
+.spec-item-body h3 a:hover {
+  color: var(--accent);
+}
+
+.spec-item-body p {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.5;
+  flex: 1;
+}
+
+.spec-item-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.spec-item-link:hover {
+  color: var(--accent-hover);
+}
+
+/* Products Page — Large Architectural System Cards (Door & Window) */
+.showcase-trio {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.showcase-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 330px;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--slate-950);
+  color: var(--white);
+  text-decoration: none;
+  border: 1px solid var(--line);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.showcase-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.showcase-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(16, 20, 26, 0.92) 8%, rgba(16, 20, 26, 0.3) 60%, transparent 100%);
+}
+
+.showcase-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+}
+
+.showcase-card:hover img {
+  transform: scale(1.04);
+}
+
+.showcase-card-body {
+  position: relative;
+  z-index: 2;
+  padding: 24px;
+}
+
+.showcase-card-body h3 {
+  color: var(--white);
+  font-size: 21px;
+  margin-bottom: 6px;
+}
+
+.showcase-card-body p {
+  margin: 0 0 12px;
+  color: var(--slate-200);
+  font-size: 13.5px;
+}
+
+/* Products Page — Wide Split Hardware Panels */
+.hardware-duo {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.hardware-panel {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  overflow: hidden;
+  background: var(--slate-950);
+  color: var(--white);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--slate-800);
+  text-decoration: none;
+  transition: transform var(--transition), border-color var(--transition);
+}
+
+.hardware-panel:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-light);
+}
+
+.hardware-panel img {
+  width: 100%;
+  height: 100%;
+  min-height: 240px;
+  object-fit: cover;
+  display: block;
+}
+
+.hardware-panel-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 28px;
+}
+
+.hardware-panel-body h3 {
+  color: var(--white);
+  font-size: 22px;
+  margin-bottom: 8px;
+}
+
+.hardware-panel-body p {
+  margin: 0 0 18px;
+  color: var(--slate-300);
+  font-size: 14px;
+}
+
+/* Lightweight Animated 3D Mascot Companion (Bottom-Left) */
+.gh-mascot {
+  position: fixed;
+  left: 18px;
+  bottom: 18px;
+  z-index: 88;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  pointer-events: none;
+}
+
+.gh-mascot[hidden] {
+  display: none !important;
+}
+
+.gh-mascot-wrap {
+  position: relative;
+  pointer-events: auto;
+}
+
+.gh-mascot-btn {
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  filter: drop-shadow(0 8px 16px rgba(20, 24, 30, 0.24));
+  animation: mascot-float 3.8s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+.gh-mascot-btn img {
+  width: 74px;
+  height: auto;
+  display: block;
+}
+
+.gh-mascot-hide {
+  position: absolute;
+  top: -4px;
+  right: -6px;
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--slate-300);
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+}
+
+.gh-mascot-hide:hover {
+  background: var(--slate-950);
+  color: var(--white);
+  border-color: var(--slate-950);
+}
+
+.gh-mascot-panel {
+  pointer-events: auto;
+  position: relative;
+  width: min(260px, calc(100vw - 36px));
+  margin-bottom: 10px;
+  padding: 16px;
+  border-radius: var(--radius-md);
+  background: var(--slate-950);
+  color: var(--white);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: var(--shadow-lg);
+}
+
+.gh-mascot-panel[hidden] {
+  display: none;
+}
+
+.gh-mascot-panel h4 {
+  color: var(--accent-light);
+  font-size: 14px;
+  margin-bottom: 6px;
+  padding-right: 22px;
+}
+
+.gh-mascot-panel p {
+  margin: 0 0 12px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--slate-200);
+}
+
+.gh-mascot-panel-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--white);
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.gh-mascot-links {
+  display: grid;
+  gap: 6px;
+}
+
+.gh-mascot-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--white);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.gh-mascot-links a:hover {
+  background: var(--accent);
+}
+
+@keyframes mascot-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gh-mascot-btn {
+    animation: none;
+  }
+}
+
+@media (max-width: 1080px) {
+  .category-bento,
+  .mosaic-grid,
+  .spec-row-grid,
+  .hardware-duo {
+    grid-template-columns: 1fr;
+  }
+
+  .showcase-trio,
+  .editorial-pillars {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-inset-row,
+  .showcase-trio,
+  .editorial-pillars,
+  .hardware-panel,
+  .spec-item-card {
+    grid-template-columns: 1fr;
+  }
+
+  .spec-item-media {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .spec-item-media img {
+    min-height: 190px;
+    aspect-ratio: 4 / 3;
+  }
+
+  .bento-feature {
+    min-height: 300px;
+  }
+
+  .gh-mascot {
+    left: 12px;
+    bottom: 12px;
+  }
+
+  .gh-mascot-btn img {
+    width: 56px;
+  }
+}

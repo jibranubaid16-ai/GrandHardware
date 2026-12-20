@@ -1,7 +1,7 @@
 /**
  * Grand Hardware — Shared UI Script
- * Mobile nav, GA4 event hooks, contact/quote modal handlers, and scroll-to-top.
- * Note: Uses verified international WhatsApp format (918240522314).
+ * Accessible mobile nav, GA4 events, contact/quote modal handlers,
+ * lazy video loader, scroll-to-top, and lightweight dismissible 3D mascot guide.
  */
 
 const GH_WHATSAPP = '918240522314';
@@ -45,18 +45,7 @@ document.addEventListener('click', (event) => {
   }
 });
 
-document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape') {
-    if (quoteModal?.classList.contains('is-active')) {
-      window.closeQuoteModal();
-    } else if (mainNav?.classList.contains('open')) {
-      closeMenu();
-      menuButton?.focus();
-    }
-  }
-});
-
-// Track WhatsApp / Call / Email clicks
+// Track WhatsApp / Call / Email / Google Reviews clicks
 document.addEventListener('click', (event) => {
   const link = event.target.closest('a[href]');
   if (!link) return;
@@ -67,6 +56,8 @@ document.addEventListener('click', (event) => {
     trackEvent('contact_phone_click', { phone: href.replace('tel:', '') });
   } else if (href.startsWith('mailto:')) {
     trackEvent('contact_email_click');
+  } else if (href.includes('share.google')) {
+    trackEvent('google_reviews_click');
   }
 });
 
@@ -165,7 +156,7 @@ quoteModalForm?.addEventListener('click', (event) => {
   window.closeQuoteModal();
 });
 
-// Lazy-load video only when scrolled near viewport (prevents aborted initial loads)
+// Lazy-load video only when scrolled near viewport
 const lazyVideos = document.querySelectorAll('video[data-lazy-src]');
 if (lazyVideos.length && 'IntersectionObserver' in window) {
   const videoObserver = new IntersectionObserver((entries, observer) => {
@@ -196,3 +187,63 @@ if (scrollToTopBtn) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 }
+
+// Lightweight 3D Mascot Guide (dismissible, zero heavy animation libraries)
+const mascotWidget = document.getElementById('ghMascot');
+const mascotToggle = document.getElementById('ghMascotToggle');
+const mascotClose = document.getElementById('ghMascotHide');
+const mascotPanel = document.getElementById('ghMascotPanel');
+const mascotPanelClose = document.getElementById('ghMascotPanelClose');
+
+if (mascotWidget) {
+  try {
+    if (sessionStorage.getItem('gh_mascot_hidden') === '1') {
+      mascotWidget.hidden = true;
+    }
+  } catch (e) {}
+
+  const closeMascotPanel = () => {
+    if (!mascotPanel || !mascotToggle) return;
+    mascotPanel.hidden = true;
+    mascotToggle.setAttribute('aria-expanded', 'false');
+  };
+
+  mascotToggle?.addEventListener('click', () => {
+    if (!mascotPanel) return;
+    const willOpen = mascotPanel.hidden;
+    mascotPanel.hidden = !willOpen;
+    mascotToggle.setAttribute('aria-expanded', String(willOpen));
+    if (willOpen) trackEvent('mascot_guide_open');
+  });
+
+  mascotPanelClose?.addEventListener('click', closeMascotPanel);
+
+  mascotClose?.addEventListener('click', () => {
+    closeMascotPanel();
+    mascotWidget.hidden = true;
+    try {
+      sessionStorage.setItem('gh_mascot_hidden', '1');
+    } catch (e) {}
+  });
+
+  document.addEventListener('click', (event) => {
+    if (mascotPanel && !mascotPanel.hidden && !event.target.closest('#ghMascot')) {
+      closeMascotPanel();
+    }
+  });
+}
+
+// Global Escape key handler
+document.addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape') return;
+  if (quoteModal?.classList.contains('is-active')) {
+    window.closeQuoteModal();
+  } else if (mascotPanel && !mascotPanel.hidden) {
+    mascotPanel.hidden = true;
+    mascotToggle?.setAttribute('aria-expanded', 'false');
+    mascotToggle?.focus();
+  } else if (mainNav?.classList.contains('open')) {
+    closeMenu();
+    menuButton?.focus();
+  }
+});

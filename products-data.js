@@ -1,6 +1,7 @@
 /**
  * Grand Hardware - Product Data Repository
- * Standardized "Aluminium" spelling, optimized WebP paths, and clean SEO metadata.
+ * Standardized "Aluminium" spelling, verified Google Reviews link,
+ * upgraded watermark-free photography, and exact dimensions for zero CLS.
  * Preserves all 17 existing products without fabricating prices or specifications.
  */
 
@@ -13,8 +14,7 @@ const SITE_CONFIG = {
   email: "grandhardware37@gmail.com",
   address: "37 Grant Street, Near Elite Cinema (Opp. Hotel Heera), Dharmatala, Kolkata, West Bengal 700013",
   mapsSearchUrl: "https://www.google.com/maps/search/?api=1&query=Grand+Hardware+37+Grant+Street+Kolkata+700013",
-  // Replace with your verified Google Business Profile review link (e.g. https://g.page/r/.../review)
-  googleReviewsUrl: "https://www.google.com/maps/search/?api=1&query=Grand+Hardware+37+Grant+Street+Kolkata+700013"
+  googleReviewsUrl: "https://share.google/FyhdFIi80wvkYeMtG"
 };
 
 const PRODUCTS_DATA = [
@@ -40,10 +40,10 @@ const PRODUCTS_DATA = [
     ],
     specs: "Exact sizes, wall thicknesses and lengths can be confirmed with our Kolkata sales desk.",
     material: "Aluminium",
-    image: "assets/images/products/top-aluminium-section.webp",
-    imageWidth: 617,
-    imageHeight: 772,
-    alt: "Top aluminium section profile for sliding windows and doors at Grand Hardware Kolkata",
+    image: "assets/images/products/aluminium-track-profiles.webp",
+    imageWidth: 900,
+    imageHeight: 676,
+    alt: "Silver anodized aluminium top track section profiles for sliding windows and doors",
     profileType: "top"
   },
   {
@@ -68,10 +68,10 @@ const PRODUCTS_DATA = [
     ],
     specs: "Exact sizes, wall thicknesses and lengths can be confirmed with our Kolkata sales desk.",
     material: "Aluminium",
-    image: "assets/images/products/bottom-aluminium-section.webp",
-    imageWidth: 550,
-    imageHeight: 550,
-    alt: "Bottom aluminium track section with roller groove from Grand Hardware Kolkata",
+    image: "assets/images/products/aluminium-track-profiles.webp",
+    imageWidth: 900,
+    imageHeight: 676,
+    alt: "Extruded aluminium bottom track profile with roller groove for sliding doors and windows",
     profileType: "bottom"
   },
   {
@@ -96,10 +96,10 @@ const PRODUCTS_DATA = [
     ],
     specs: "Exact sizes, wall thicknesses and lengths can be confirmed with our Kolkata sales desk.",
     material: "Aluminium",
-    image: "assets/images/products/aluminium-window-profiles.webp",
-    imageWidth: 736,
-    imageHeight: 982,
-    alt: "A Section architectural aluminium framing profile supplied by Grand Hardware",
+    image: "assets/images/products/office-glass-partition.webp",
+    imageWidth: 900,
+    imageHeight: 676,
+    alt: "Architectural aluminium mullion and partition framing system built with extruded sections",
     profileType: "asection"
   },
   {
@@ -124,10 +124,10 @@ const PRODUCTS_DATA = [
     ],
     specs: "Exact sizes, wall thicknesses and lengths can be confirmed with our Kolkata sales desk.",
     material: "Aluminium",
-    image: "assets/images/products/sliding-runner-section.webp",
-    imageWidth: 736,
-    imageHeight: 920,
-    alt: "Runner aluminium sliding guide track section in Kolkata",
+    image: "assets/images/products/aluminium-track-profiles.webp",
+    imageWidth: 900,
+    imageHeight: 676,
+    alt: "Dual-track aluminium runner guide sections for sliding doors and windows",
     profileType: "runner"
   },
   {
@@ -152,10 +152,10 @@ const PRODUCTS_DATA = [
     ],
     specs: "Exact sizes, wall thicknesses and lengths can be confirmed with our Kolkata sales desk.",
     material: "Aluminium",
-    image: "assets/images/products/aluminium-door-window-profiles.webp",
-    imageWidth: 736,
-    imageHeight: 982,
-    alt: "Inter Lock aluminium sash profile for sliding windows and doors",
+    image: "assets/images/products/euro-casement-window.webp",
+    imageWidth: 900,
+    imageHeight: 676,
+    alt: "Dark anodized aluminium window sash frame demonstrating clean interlocking stile finish",
     profileType: "interlock"
   },
   {
@@ -180,10 +180,10 @@ const PRODUCTS_DATA = [
     ],
     specs: "Exact sizes, wall thicknesses and lengths can be confirmed with our Kolkata sales desk.",
     material: "Aluminium",
-    image: "assets/images/products/t-clip-industrial-profile.webp",
-    imageWidth: 598,
-    imageHeight: 900,
-    alt: "T-Clip aluminium retention profile for glazing and trim work",
+    image: "assets/images/aluminium-extrusions-detail.webp",
+    imageWidth: 1400,
+    imageHeight: 934,
+    alt: "Precision extruded aluminium glazing clip and framing profile cross-sections",
     profileType: "tclip"
   },
   {
@@ -208,10 +208,10 @@ const PRODUCTS_DATA = [
     ],
     specs: "Exact sizes, wall thicknesses and lengths can be confirmed with our Kolkata sales desk.",
     material: "Aluminium",
-    image: "assets/images/products/aluminium-angle-section.webp",
-    imageWidth: 736,
-    imageHeight: 736,
-    alt: "L-shaped aluminium angle section for brackets and framing at Grand Hardware",
+    image: "assets/images/products/aluminium-angles-tubes.webp",
+    imageWidth: 900,
+    imageHeight: 676,
+    alt: "Brushed silver 90-degree aluminium L-angle sections alongside square tubes and U-channels",
     profileType: "angle"
   },
   {
@@ -236,10 +236,10 @@ const PRODUCTS_DATA = [
     ],
     specs: "Exact sizes, wall thicknesses and lengths can be confirmed with our Kolkata sales desk.",
     material: "Aluminium",
-    image: "assets/images/products/square-tube-channel.webp",
-    imageWidth: 736,
-    imageHeight: 736,
-    alt: "Hollow aluminium square tube box section stocked in Kolkata",
+    image: "assets/images/products/aluminium-angles-tubes.webp",
+    imageWidth: 900,
+    imageHeight: 676,
+    alt: "Hollow brushed aluminium square tube extrusions stocked at Grand Hardware Kolkata",
     profileType: "squaretube"
   },
   {
@@ -264,10 +264,10 @@ const PRODUCTS_DATA = [
     ],
     specs: "Exact sizes, wall thicknesses and lengths can be confirmed with our Kolkata sales desk.",
     material: "Aluminium",
-    image: "assets/images/products/top-aluminium-section.webp",
-    imageWidth: 617,
-    imageHeight: 772,
-    alt: "Muslim section aluminium profile for office glass partitions",
+    image: "assets/images/products/office-glass-partition.webp",
+    imageWidth: 900,
+    imageHeight: 676,
+    alt: "Commercial office glass partition framed in anodized aluminium sections",
     profileType: "muslim"
   },
   {
@@ -292,115 +292,11 @@ const PRODUCTS_DATA = [
     ],
     specs: "Exact sizes, wall thicknesses and lengths can be confirmed with our Kolkata sales desk.",
     material: "Aluminium",
-    image: "assets/images/products/euro-section-hardware.webp",
-    imageWidth: 736,
-    imageHeight: 914,
-    alt: "EURO groove architectural aluminium window section in Kolkata",
+    image: "assets/images/products/euro-casement-window.webp",
+    imageWidth: 900,
+    imageHeight: 676,
+    alt: "Dark charcoal anodized EURO groove aluminium casement window in natural daylight",
     profileType: "euro"
-  },
-  {
-    id: "window-profiles",
-    slug: "window-profiles",
-    name: "Aluminium Window Profiles",
-    category: "Door & Window Profiles",
-    isAluminiumSection: false,
-    shortDesc: "Range of window section profiles for casement, sliding and fixed glass window frames.",
-    fullDesc: "Our Aluminium Window Profiles provide durable, low-maintenance structural framing for residential buildings, office complexes and commercial spaces across Kolkata and India.",
-    applications: [
-      "Residential window frames",
-      "Office glass windows",
-      "Fixed glazing and skylights"
-    ],
-    features: [
-      "Weather-resistant framing",
-      "Low maintenance over long service life",
-      "Multiple finishes available on enquiry"
-    ],
-    specs: "Exact sizes, wall thicknesses and lengths can be confirmed with our Kolkata sales desk.",
-    material: "Aluminium",
-    image: "assets/images/products/aluminium-window-profiles.webp",
-    imageWidth: 736,
-    imageHeight: 982,
-    alt: "Aluminium window frame profiles supplied by Grand Hardware Kolkata",
-    profileType: "window"
-  },
-  {
-    id: "door-window-profiles",
-    slug: "door-window-profiles",
-    name: "Aluminium Door & Window Profiles",
-    category: "Door & Window Profiles",
-    isAluminiumSection: false,
-    shortDesc: "Integrated profile systems for swing doors, sliding glass entrances and architectural frames.",
-    fullDesc: "Architectural aluminium door and window frame profiles built to handle regular residential and commercial traffic while standing up to Kolkata's climate.",
-    applications: [
-      "Commercial entrances",
-      "Balcony doors",
-      "Shopfront glazing frames"
-    ],
-    features: [
-      "Sturdy frame sections",
-      "Anodized and powder-coated finish options",
-      "Compatible with standard hinges and locks"
-    ],
-    specs: "Exact sizes, wall thicknesses and lengths can be confirmed with our Kolkata sales desk.",
-    material: "Aluminium",
-    image: "assets/images/products/aluminium-door-window-profiles.webp",
-    imageWidth: 736,
-    imageHeight: 982,
-    alt: "Aluminium door and window profiles for residential and commercial projects",
-    profileType: "door"
-  },
-  {
-    id: "sliding-profiles",
-    slug: "sliding-profiles",
-    name: "Aluminium Sliding Profiles",
-    category: "Door & Window Profiles",
-    isAluminiumSection: false,
-    shortDesc: "2-track and 3-track sliding window profile systems with mosquito mesh track options.",
-    fullDesc: "Versatile sliding profile systems suitable for modern balcony enclosures, patio doors, residential windows and office glass partitions.",
-    applications: [
-      "Balcony enclosures",
-      "Patio sliding doors",
-      "Residential sliding windows"
-    ],
-    features: [
-      "Mesh track configuration options",
-      "Built for smooth roller travel",
-      "Available for single homes and bulk projects"
-    ],
-    specs: "Exact sizes, wall thicknesses and lengths can be confirmed with our Kolkata sales desk.",
-    material: "Aluminium",
-    image: "assets/images/products/sliding-runner-section.webp",
-    imageWidth: 736,
-    imageHeight: 920,
-    alt: "2-track and 3-track aluminium sliding profiles at Grand Hardware",
-    profileType: "runner"
-  },
-  {
-    id: "hardware-fittings",
-    slug: "hardware-fittings",
-    name: "Aluminium Hardware Fittings",
-    category: "Hardware Fittings",
-    isAluminiumSection: false,
-    shortDesc: "Window handles, door hinges, sliding rollers, friction stays and fabrication accessories.",
-    fullDesc: "Hardware accessories and fittings sourced for dependable integration with aluminium doors, windows, partitions and cabinets.",
-    applications: [
-      "Door and window assembly",
-      "Sliding roller and track replacement",
-      "Cabinet and partition fitting"
-    ],
-    features: [
-      "Practical mechanical reliability",
-      "Corrosion-resistant finishes",
-      "Compatible with common aluminium profiles"
-    ],
-    specs: "Available models and finishes can be confirmed with our Kolkata sales desk.",
-    material: "Aluminium & Stainless Steel",
-    image: "assets/images/products/euro-section-hardware.webp",
-    imageWidth: 736,
-    imageHeight: 914,
-    alt: "Aluminium door and window hardware fittings available at Grand Hardware Kolkata",
-    profileType: "hardware"
   },
   {
     id: "industrial-profiles",
@@ -422,10 +318,10 @@ const PRODUCTS_DATA = [
     ],
     specs: "Exact sizes, wall thicknesses and lengths can be confirmed with our Kolkata sales desk.",
     material: "Aluminium",
-    image: "assets/images/products/t-clip-industrial-profile.webp",
-    imageWidth: 598,
-    imageHeight: 900,
-    alt: "Industrial aluminium profiles and structural extrusions from Grand Hardware",
+    image: "assets/images/products/aluminium-stock-bundles.webp",
+    imageWidth: 800,
+    imageHeight: 320,
+    alt: "Grand Hardware and ALOM architectural aluminium extrusion bundles stocked for wholesale",
     profileType: "squaretube"
   },
   {
@@ -448,11 +344,115 @@ const PRODUCTS_DATA = [
     ],
     specs: "Exact sizes, wall thicknesses and lengths can be confirmed with our Kolkata sales desk.",
     material: "Aluminium",
+    image: "assets/images/products/aluminium-angles-tubes.webp",
+    imageWidth: 900,
+    imageHeight: 676,
+    alt: "Anodized aluminium U-channel extrusions for glass edging and framing",
+    profileType: "top"
+  },
+  {
+    id: "window-profiles",
+    slug: "window-profiles",
+    name: "Aluminium Window Profiles",
+    category: "Door & Window Profiles",
+    isAluminiumSection: false,
+    shortDesc: "Range of window section profiles for casement, sliding and fixed glass window frames.",
+    fullDesc: "Our Aluminium Window Profiles provide durable, low-maintenance structural framing for residential buildings, office complexes and commercial spaces across Kolkata and India.",
+    applications: [
+      "Residential window frames",
+      "Office glass windows",
+      "Fixed glazing and skylights"
+    ],
+    features: [
+      "Weather-resistant framing",
+      "Low maintenance over long service life",
+      "Multiple finishes available on enquiry"
+    ],
+    specs: "Exact sizes, wall thicknesses and lengths can be confirmed with our Kolkata sales desk.",
+    material: "Aluminium",
+    image: "assets/images/products/euro-casement-window.webp",
+    imageWidth: 900,
+    imageHeight: 676,
+    alt: "Modern slim-frame aluminium casement window supplied by Grand Hardware Kolkata",
+    profileType: "window"
+  },
+  {
+    id: "door-window-profiles",
+    slug: "door-window-profiles",
+    name: "Aluminium Door & Window Profiles",
+    category: "Door & Window Profiles",
+    isAluminiumSection: false,
+    shortDesc: "Integrated profile systems for swing doors, sliding glass entrances and architectural frames.",
+    fullDesc: "Architectural aluminium door and window frame profiles built to handle regular residential and commercial traffic while standing up to Kolkata's climate.",
+    applications: [
+      "Commercial entrances",
+      "Balcony doors",
+      "Shopfront glazing frames"
+    ],
+    features: [
+      "Sturdy frame sections",
+      "Anodized and powder-coated finish options",
+      "Compatible with standard hinges and locks"
+    ],
+    specs: "Exact sizes, wall thicknesses and lengths can be confirmed with our Kolkata sales desk.",
+    material: "Aluminium",
+    image: "assets/images/products/bottom-aluminium-section.webp",
+    imageWidth: 550,
+    imageHeight: 550,
+    alt: "White framed aluminium patio glass door and window assembly",
+    profileType: "door"
+  },
+  {
+    id: "sliding-profiles",
+    slug: "sliding-profiles",
+    name: "Aluminium Sliding Profiles",
+    category: "Door & Window Profiles",
+    isAluminiumSection: false,
+    shortDesc: "2-track and 3-track sliding and folding door profile systems for balconies and interiors.",
+    fullDesc: "Versatile sliding and multi-panel profile systems suitable for modern balcony enclosures, patio doors, residential windows and office glass partitions.",
+    applications: [
+      "Balcony enclosures",
+      "Patio sliding and folding doors",
+      "Residential sliding windows"
+    ],
+    features: [
+      "Mesh track configuration options",
+      "Built for smooth roller travel",
+      "Available for single homes and bulk projects"
+    ],
+    specs: "Exact sizes, wall thicknesses and lengths can be confirmed with our Kolkata sales desk.",
+    material: "Aluminium",
     image: "assets/images/products/square-tube-channel.webp",
     imageWidth: 736,
     imageHeight: 736,
-    alt: "Aluminium U-channels for glass edging and partition framing",
-    profileType: "top"
+    alt: "Silver aluminium multi-panel glass folding and sliding door system",
+    profileType: "runner"
+  },
+  {
+    id: "hardware-fittings",
+    slug: "hardware-fittings",
+    name: "Aluminium Hardware Fittings",
+    category: "Hardware Fittings",
+    isAluminiumSection: false,
+    shortDesc: "Window handles, door hinges, sliding rollers, friction stays and fabrication accessories.",
+    fullDesc: "Hardware accessories and fittings sourced for dependable integration with aluminium doors, windows, partitions and cabinets.",
+    applications: [
+      "Door and window assembly",
+      "Sliding roller and track replacement",
+      "Cabinet and partition fitting"
+    ],
+    features: [
+      "Practical mechanical reliability",
+      "Corrosion-resistant finishes",
+      "Compatible with common aluminium profiles"
+    ],
+    specs: "Available models and finishes can be confirmed with our Kolkata sales desk.",
+    material: "Aluminium & Stainless Steel",
+    image: "assets/images/products/aluminium-hardware-fittings.webp",
+    imageWidth: 900,
+    imageHeight: 676,
+    alt: "Architectural door handles, matte-black and steel hinges, rollers and friction stays",
+    profileType: "hardware"
   },
   {
     id: "kitchen-fittings",
@@ -460,24 +460,24 @@ const PRODUCTS_DATA = [
     name: "Kitchen Storage Fittings",
     category: "Hardware Fittings",
     isAluminiumSection: false,
-    shortDesc: "Modular aluminium and steel pull-out baskets, profile handles and cabinet fittings.",
-    fullDesc: "Practical modular kitchen hardware including cabinet profile handles, edging solutions and pull-out storage fittings for home interiors.",
+    shortDesc: "Modular aluminium glass cabinet profiles, profile handles and kitchen storage hardware.",
+    fullDesc: "Practical modular kitchen hardware including dark aluminium glass shutter profiles, cabinet handles, edging solutions and storage fittings for home interiors.",
     applications: [
-      "Modular kitchen cabinets",
+      "Modular kitchen aluminium shutters",
       "Drawer profile handles",
-      "Pantry storage units"
+      "Pantry and cabinet hardware"
     ],
     features: [
       "Rust-resistant construction",
-      "Clean modern cabinet appearance",
+      "Clean modern fluted-glass and aluminium aesthetics",
       "Matched fittings available at our Grant Street store"
     ],
     specs: "Available models and finishes can be confirmed with our Kolkata sales desk.",
     material: "Aluminium & Steel",
-    image: "assets/images/products/kitchen-storage-fittings.webp",
-    imageWidth: 800,
-    imageHeight: 1186,
-    alt: "Modular kitchen storage fittings and profile handles at Grand Hardware Kolkata",
+    image: "assets/images/products/kitchen-aluminium-cabinets.webp",
+    imageWidth: 736,
+    imageHeight: 920,
+    alt: "Black anodized aluminium fluted-glass modular kitchen cabinet profile shutters",
     profileType: "hardware"
   }
 ];

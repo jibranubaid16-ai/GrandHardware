@@ -1,33 +1,34 @@
 /**
  * Grand Hardware — Products Catalog Script
- * Progressive enhancement over statically rendered product cards for SEO.
- * Supports category URL sync (?category=...), live search, recently viewed & quote modal.
+ * Progressive enhancement over statically rendered editorial sections.
+ * Supports bento category jump links, ?category= URL sync, live search & recently viewed.
  */
 
 document.addEventListener('DOMContentLoaded', () => {
-  const productGrid = document.getElementById('productGrid');
   const searchInput = document.getElementById('searchInput');
   const clearSearchBtn = document.getElementById('clearSearchBtn');
   const filterTabs = document.querySelectorAll('.filter-tab');
+  const bentoTriggers = document.querySelectorAll('[data-jump-category]');
+  const catalogShowcase = document.getElementById('catalogShowcase');
+  const groupedCatalog = document.getElementById('groupedCatalog');
+  const filteredWrap = document.getElementById('filteredResultsWrap');
+  const filteredGrid = document.getElementById('filteredGrid');
+  const filteredTitle = document.getElementById('filteredTitle');
+  const filteredCount = document.getElementById('filteredCount');
   const emptyState = document.getElementById('emptyState');
   const resetSearchBtn = document.getElementById('resetSearchBtn');
-  const catalogResultsCount = document.getElementById('catalogResultsCount');
-  const catalogCategoryTitle = document.getElementById('catalogCategoryTitle');
   const openQuoteModalBtn = document.getElementById('openQuoteModalBtn');
 
   let currentCategory = 'all';
   let searchQuery = '';
 
-  // Read ?category=... from URL if present
   const params = new URLSearchParams(window.location.search);
   const initialCat = params.get('category');
   if (initialCat) {
     const matchedTab = Array.from(filterTabs).find(
       (t) => t.dataset.category.toLowerCase() === initialCat.toLowerCase()
     );
-    if (matchedTab) {
-      currentCategory = matchedTab.dataset.category;
-    }
+    if (matchedTab) currentCategory = matchedTab.dataset.category;
   }
 
   function syncActiveTab() {
@@ -38,101 +39,116 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  function createProductCard(product) {
-    const isSection = product.isAluminiumSection;
+  function createSpecRowCard(product, idx) {
     const href = `products/${product.slug}.html`;
+    const num = String(idx + 1).padStart(2, '0');
     return `
-      <article class="product-card">
-        <div class="product-image">
-          ${isSection ? '<span class="product-badge">Aluminium Section</span>' : ''}
-          <a href="${href}" tabindex="-1" aria-hidden="true">
-            <img src="${product.image}" alt="${product.alt}" width="${product.imageWidth}" height="${product.imageHeight}" loading="lazy" decoding="async">
-          </a>
-        </div>
-        <div class="product-card-body">
-          <span class="card-category">${product.category}</span>
-          <h3><a href="${href}">${product.name}</a></h3>
-          <p class="card-short-desc">${product.shortDesc}</p>
-          <div class="card-footer-actions">
-            <a href="${href}" class="btn btn-dark btn-sm btn-block">View Details &rarr;</a>
+      <article class="spec-item-card">
+        <a class="spec-item-media" href="${href}" tabindex="-1" aria-hidden="true">
+          <img src="${product.image}" alt="${product.alt}" width="${product.imageWidth}" height="${product.imageHeight}" loading="lazy" decoding="async">
+        </a>
+        <div class="spec-item-body">
+          <div class="spec-item-meta">
+            <span class="spec-index">${num}</span>
+            <span class="card-category">${product.category}</span>
           </div>
+          <h3><a href="${href}">${product.name}</a></h3>
+          <p>${product.shortDesc}</p>
+          <a href="${href}" class="spec-item-link">View Details &amp; 3D Preview <span aria-hidden="true">&rarr;</span></a>
         </div>
-      </article>
-    `;
+      </article>`;
   }
 
-  function filterAndRender() {
-    const allProducts = getAllProducts();
+  function updateView() {
     const query = searchQuery.toLowerCase().trim();
-    const filtered = allProducts.filter((p) => {
-      const matchesCategory =
+    const isDefaultAll = currentCategory === 'all' && !query;
+
+    if (catalogShowcase) catalogShowcase.style.display = isDefaultAll ? '' : 'none';
+    if (groupedCatalog) groupedCatalog.style.display = isDefaultAll ? '' : 'none';
+
+    if (isDefaultAll) {
+      if (filteredWrap) filteredWrap.style.display = 'none';
+      if (emptyState) emptyState.style.display = 'none';
+      return;
+    }
+
+    const filtered = getAllProducts().filter((p) => {
+      const matchesCat =
         currentCategory === 'all' || p.category.toLowerCase() === currentCategory.toLowerCase();
-      const matchesSearch =
+      const matchesQuery =
         !query ||
         p.name.toLowerCase().includes(query) ||
         p.shortDesc.toLowerCase().includes(query) ||
         p.category.toLowerCase().includes(query) ||
         (p.applications && p.applications.some((a) => a.toLowerCase().includes(query)));
-      return matchesCategory && matchesSearch;
+      return matchesCat && matchesQuery;
     });
 
-    if (catalogCategoryTitle) {
-      catalogCategoryTitle.textContent =
-        currentCategory === 'all' ? 'All Aluminium & Hardware Products' : currentCategory;
+    if (filteredTitle) {
+      filteredTitle.textContent = query
+        ? `Search results for "${searchQuery.trim()}"`
+        : currentCategory;
     }
-
-    if (catalogResultsCount) {
-      catalogResultsCount.textContent = `Showing ${filtered.length} product${filtered.length === 1 ? '' : 's'}`;
+    if (filteredCount) {
+      filteredCount.textContent = `Showing ${filtered.length} product${filtered.length === 1 ? '' : 's'}`;
     }
 
     if (filtered.length === 0) {
-      productGrid.style.display = 'none';
-      emptyState.style.display = 'block';
+      if (filteredWrap) filteredWrap.style.display = 'none';
+      if (emptyState) emptyState.style.display = 'block';
     } else {
-      emptyState.style.display = 'none';
-      productGrid.style.display = 'grid';
-      productGrid.innerHTML = filtered.map(createProductCard).join('');
+      if (emptyState) emptyState.style.display = 'none';
+      if (filteredWrap) filteredWrap.style.display = 'block';
+      if (filteredGrid) filteredGrid.innerHTML = filtered.map(createSpecRowCard).join('');
+    }
+  }
+
+  function setCategory(cat, scrollToResults = false) {
+    currentCategory = cat;
+    syncActiveTab();
+    const nextUrl =
+      cat === 'all' ? 'products.html' : `products.html?category=${encodeURIComponent(cat)}`;
+    history.replaceState(null, '', nextUrl);
+    updateView();
+    if (scrollToResults) {
+      const target = cat === 'all' ? groupedCatalog : filteredWrap;
+      target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   }
 
   searchInput?.addEventListener('input', (e) => {
     searchQuery = e.target.value;
     if (clearSearchBtn) clearSearchBtn.style.display = searchQuery ? 'block' : 'none';
-    filterAndRender();
+    updateView();
   });
 
   clearSearchBtn?.addEventListener('click', () => {
     if (searchInput) searchInput.value = '';
     searchQuery = '';
     clearSearchBtn.style.display = 'none';
-    filterAndRender();
+    updateView();
     searchInput?.focus();
   });
 
   resetSearchBtn?.addEventListener('click', () => {
     if (searchInput) searchInput.value = '';
     searchQuery = '';
-    currentCategory = 'all';
     if (clearSearchBtn) clearSearchBtn.style.display = 'none';
-    syncActiveTab();
-    history.replaceState(null, '', 'products.html');
-    filterAndRender();
+    setCategory('all', false);
   });
 
   filterTabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      currentCategory = tab.dataset.category;
-      syncActiveTab();
-      const nextUrl =
-        currentCategory === 'all'
-          ? 'products.html'
-          : `products.html?category=${encodeURIComponent(currentCategory)}`;
-      history.replaceState(null, '', nextUrl);
-      filterAndRender();
+    tab.addEventListener('click', () => setCategory(tab.dataset.category, false));
+  });
+
+  bentoTriggers.forEach((trigger) => {
+    trigger.addEventListener('click', (e) => {
+      e.preventDefault();
+      setCategory(trigger.dataset.jumpCategory, true);
     });
   });
 
-  // Recently Viewed Products (stored locally in browser)
+  // Recently viewed products
   function renderRecentlyViewed() {
     const wrap = document.getElementById('recentlyViewedWrap');
     const grid = document.getElementById('recentlyViewedGrid');
@@ -141,7 +157,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const viewedIds = JSON.parse(localStorage.getItem('gh_recently_viewed') || '[]');
       const viewedProducts = viewedIds.map((id) => getProductById(id)).filter(Boolean).slice(0, 4);
       if (viewedProducts.length > 0) {
-        grid.innerHTML = viewedProducts.map(createProductCard).join('');
+        grid.innerHTML = viewedProducts.map(createSpecRowCard).join('');
         wrap.style.display = 'block';
       }
     } catch (err) {
@@ -154,9 +170,6 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   syncActiveTab();
-  // Only re-render immediately if URL filtered; otherwise keep SEO static markup intact until user interacts
-  if (currentCategory !== 'all') {
-    filterAndRender();
-  }
+  updateView();
   renderRecentlyViewed();
 });

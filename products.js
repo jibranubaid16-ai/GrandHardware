@@ -1,6 +1,7 @@
 /**
- * Grand Hardware - Products Page Script
- * Manages product grid rendering, search, category filtering, recently viewed, and quote modal.
+ * Grand Hardware — Products Catalog Script
+ * Progressive enhancement over statically rendered product cards for SEO.
+ * Supports category URL sync (?category=...), live search, recently viewed & quote modal.
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -17,53 +18,73 @@ document.addEventListener('DOMContentLoaded', () => {
   let currentCategory = 'all';
   let searchQuery = '';
 
-  // Render Product Card HTML
+  // Read ?category=... from URL if present
+  const params = new URLSearchParams(window.location.search);
+  const initialCat = params.get('category');
+  if (initialCat) {
+    const matchedTab = Array.from(filterTabs).find(
+      (t) => t.dataset.category.toLowerCase() === initialCat.toLowerCase()
+    );
+    if (matchedTab) {
+      currentCategory = matchedTab.dataset.category;
+    }
+  }
+
+  function syncActiveTab() {
+    filterTabs.forEach((tab) => {
+      const isMatch = tab.dataset.category.toLowerCase() === currentCategory.toLowerCase();
+      tab.classList.toggle('active', isMatch);
+      tab.setAttribute('aria-selected', String(isMatch));
+    });
+  }
+
   function createProductCard(product) {
-    const isSection = product.isAluminumSection;
+    const isSection = product.isAluminiumSection;
+    const href = `products/${product.slug}.html`;
     return `
-      <article class="product-card catalog-card ${isSection ? 'metallic-card' : ''}">
+      <article class="product-card">
         <div class="product-image">
-          ${isSection ? '<span class="metallic-badge">Aluminum Profile</span>' : ''}
-          <img src="${encodeURI(product.image)}" alt="${product.name}" loading="lazy" decoding="async" onerror="this.src='product image box/3.jpg.jpeg'">
+          ${isSection ? '<span class="product-badge">Aluminium Section</span>' : ''}
+          <a href="${href}" tabindex="-1" aria-hidden="true">
+            <img src="${product.image}" alt="${product.alt}" width="${product.imageWidth}" height="${product.imageHeight}" loading="lazy" decoding="async">
+          </a>
         </div>
         <div class="product-card-body">
           <span class="card-category">${product.category}</span>
-          <h3>${product.name}</h3>
+          <h3><a href="${href}">${product.name}</a></h3>
           <p class="card-short-desc">${product.shortDesc}</p>
           <div class="card-footer-actions">
-            <a href="product-detail.html?id=${product.id}" class="button card-btn">View Details <span>→</span></a>
+            <a href="${href}" class="btn btn-dark btn-sm btn-block">View Details &rarr;</a>
           </div>
         </div>
       </article>
     `;
   }
 
-  // Filter & Render Function
   function filterAndRender() {
     const allProducts = getAllProducts();
-    const filtered = allProducts.filter(p => {
-      const matchesCategory = (currentCategory === 'all') || (p.category.toLowerCase() === currentCategory.toLowerCase());
-      const query = searchQuery.toLowerCase().trim();
-      const matchesSearch = !query || 
-        p.name.toLowerCase().includes(query) || 
+    const query = searchQuery.toLowerCase().trim();
+    const filtered = allProducts.filter((p) => {
+      const matchesCategory =
+        currentCategory === 'all' || p.category.toLowerCase() === currentCategory.toLowerCase();
+      const matchesSearch =
+        !query ||
+        p.name.toLowerCase().includes(query) ||
         p.shortDesc.toLowerCase().includes(query) ||
         p.category.toLowerCase().includes(query) ||
-        (p.applications && p.applications.some(a => a.toLowerCase().includes(query)));
-      
+        (p.applications && p.applications.some((a) => a.toLowerCase().includes(query)));
       return matchesCategory && matchesSearch;
     });
 
-    // Update UI Titles and Counters
     if (catalogCategoryTitle) {
-      if (currentCategory === 'all') catalogCategoryTitle.textContent = 'All Aluminum & Hardware Products';
-      else catalogCategoryTitle.textContent = `${currentCategory} Range`;
+      catalogCategoryTitle.textContent =
+        currentCategory === 'all' ? 'All Aluminium & Hardware Products' : currentCategory;
     }
 
     if (catalogResultsCount) {
       catalogResultsCount.textContent = `Showing ${filtered.length} product${filtered.length === 1 ? '' : 's'}`;
     }
 
-    // Render Grid or Empty State
     if (filtered.length === 0) {
       productGrid.style.display = 'none';
       emptyState.style.display = 'block';
@@ -74,85 +95,68 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // Event Listeners for Search
-  if (searchInput) {
-    searchInput.addEventListener('input', (e) => {
-      searchQuery = e.target.value;
-      if (clearSearchBtn) {
-        clearSearchBtn.style.display = searchQuery ? 'block' : 'none';
-      }
-      filterAndRender();
-    });
-  }
+  searchInput?.addEventListener('input', (e) => {
+    searchQuery = e.target.value;
+    if (clearSearchBtn) clearSearchBtn.style.display = searchQuery ? 'block' : 'none';
+    filterAndRender();
+  });
 
-  if (clearSearchBtn) {
-    clearSearchBtn.addEventListener('click', () => {
-      if (searchInput) searchInput.value = '';
-      searchQuery = '';
-      clearSearchBtn.style.display = 'none';
-      filterAndRender();
-    });
-  }
+  clearSearchBtn?.addEventListener('click', () => {
+    if (searchInput) searchInput.value = '';
+    searchQuery = '';
+    clearSearchBtn.style.display = 'none';
+    filterAndRender();
+    searchInput?.focus();
+  });
 
-  if (resetSearchBtn) {
-    resetSearchBtn.addEventListener('click', () => {
-      if (searchInput) searchInput.value = '';
-      searchQuery = '';
-      currentCategory = 'all';
-      filterTabs.forEach(tab => {
-        tab.classList.toggle('active', tab.dataset.category === 'all');
-      });
-      if (clearSearchBtn) clearSearchBtn.style.display = 'none';
-      filterAndRender();
-    });
-  }
+  resetSearchBtn?.addEventListener('click', () => {
+    if (searchInput) searchInput.value = '';
+    searchQuery = '';
+    currentCategory = 'all';
+    if (clearSearchBtn) clearSearchBtn.style.display = 'none';
+    syncActiveTab();
+    history.replaceState(null, '', 'products.html');
+    filterAndRender();
+  });
 
-  // Category Tabs Event Listeners
-  filterTabs.forEach(tab => {
+  filterTabs.forEach((tab) => {
     tab.addEventListener('click', () => {
-      filterTabs.forEach(t => {
-        t.classList.remove('active');
-        t.setAttribute('aria-selected', 'false');
-      });
-      tab.classList.add('active');
-      tab.setAttribute('aria-selected', 'true');
       currentCategory = tab.dataset.category;
+      syncActiveTab();
+      const nextUrl =
+        currentCategory === 'all'
+          ? 'products.html'
+          : `products.html?category=${encodeURIComponent(currentCategory)}`;
+      history.replaceState(null, '', nextUrl);
       filterAndRender();
     });
   });
 
-  // Recently Viewed Products
+  // Recently Viewed Products (stored locally in browser)
   function renderRecentlyViewed() {
-    const recentlyViewedWrap = document.getElementById('recentlyViewedWrap');
-    const recentlyViewedGrid = document.getElementById('recentlyViewedGrid');
-    if (!recentlyViewedWrap || !recentlyViewedGrid) return;
-
+    const wrap = document.getElementById('recentlyViewedWrap');
+    const grid = document.getElementById('recentlyViewedGrid');
+    if (!wrap || !grid) return;
     try {
       const viewedIds = JSON.parse(localStorage.getItem('gh_recently_viewed') || '[]');
-      if (viewedIds.length > 0) {
-        const viewedProducts = viewedIds
-          .map(id => getProductById(id))
-          .filter(Boolean)
-          .slice(0, 4);
-
-        if (viewedProducts.length > 0) {
-          recentlyViewedGrid.innerHTML = viewedProducts.map(createProductCard).join('');
-          recentlyViewedWrap.style.display = 'block';
-        }
+      const viewedProducts = viewedIds.map((id) => getProductById(id)).filter(Boolean).slice(0, 4);
+      if (viewedProducts.length > 0) {
+        grid.innerHTML = viewedProducts.map(createProductCard).join('');
+        wrap.style.display = 'block';
       }
     } catch (err) {
       console.warn('Could not read recently viewed products:', err);
     }
   }
 
-  // Quote Modal Triggers
-  if (openQuoteModalBtn) {
-    openQuoteModalBtn.addEventListener('click', () => {
-      if (window.openQuoteModal) window.openQuoteModal('Aluminum Sections & Profiles');
-    });
-  }
+  openQuoteModalBtn?.addEventListener('click', () => {
+    if (window.openQuoteModal) window.openQuoteModal('Aluminium Sections & Profiles');
+  });
 
-  // Initial Execution
-  filterAndRender();
+  syncActiveTab();
+  // Only re-render immediately if URL filtered; otherwise keep SEO static markup intact until user interacts
+  if (currentCategory !== 'all') {
+    filterAndRender();
+  }
   renderRecentlyViewed();
 });

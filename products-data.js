@@ -1,357 +1,487 @@
 /**
  * Grand Hardware - Product Data Repository
- * Contains details for all 10 Aluminum Sections & Profiles and Hardware Range.
+ * Standardized "Aluminium" spelling, optimized WebP paths, and clean SEO metadata.
+ * Preserves all 17 existing products without fabricating prices or specifications.
  */
 
+const SITE_CONFIG = {
+  businessName: "Grand Hardware",
+  tagline: "House of Aluminium",
+  phoneDisplay: "+91 82405 22314",
+  phoneRaw: "+918240522314",
+  whatsappNumber: "918240522314",
+  email: "grandhardware37@gmail.com",
+  address: "37 Grant Street, Near Elite Cinema (Opp. Hotel Heera), Dharmatala, Kolkata, West Bengal 700013",
+  mapsSearchUrl: "https://www.google.com/maps/search/?api=1&query=Grand+Hardware+37+Grant+Street+Kolkata+700013",
+  // Replace with your verified Google Business Profile review link (e.g. https://g.page/r/.../review)
+  googleReviewsUrl: "https://www.google.com/maps/search/?api=1&query=Grand+Hardware+37+Grant+Street+Kolkata+700013"
+};
+
 const PRODUCTS_DATA = [
-  // ----------------------------------------------------
-  // 10 ALUMINUM SECTIONS / PROFILES
-  // ----------------------------------------------------
   {
     id: "top-section",
-    name: "Top Aluminum Section",
-    category: "Aluminum Sections",
-    isAluminumSection: true,
-    shortDesc: "Premium upper guide rail and header profile designed for smooth sliding window and door track assemblies.",
-    fullDesc: "The Top Aluminum Section is an essential upper track extrusion crafted for sliding window frames, door systems, and architectural partition assemblies. Engineered from high-strength architectural aluminium, it ensures smooth alignment and robust retention of sliding panels while resisting wear and weather exposure.",
+    slug: "top-section",
+    name: "Top Aluminium Section",
+    category: "Aluminium Sections",
+    isAluminiumSection: true,
+    shortDesc: "Upper guide rail and header profile designed for smooth sliding window and door track assemblies.",
+    fullDesc: "The Top Aluminium Section is an essential upper track extrusion crafted for sliding window frames, door systems, and architectural partition assemblies. Made from architectural aluminium, it supports smooth alignment and secure retention of sliding panels while resisting wear and weather exposure.",
     applications: [
-      "Sliding Window Upper Tracks",
-      "Door Frame Header Assemblies",
-      "Office Partition Top Guides",
-      "Cabinet & Display Case Sliding Tracks"
+      "Sliding window upper tracks",
+      "Door frame header assemblies",
+      "Office partition top guides",
+      "Cabinet and display case sliding tracks"
     ],
     features: [
       "Precision-extruded architectural aluminium profile",
-      "Corrosion-resistant finish for long-lasting performance",
-      "Designed for seamless integration with standard rollers and guide wheels",
-      "Provides smooth, silent sliding operation"
+      "Corrosion-resistant finish options for long-term durability",
+      "Designed for standard sliding rollers and guide wheels",
+      "Supports smooth, quiet sliding movement"
     ],
-    specs: "Available specifications can be confirmed with our sales team.",
+    specs: "Exact sizes, wall thicknesses and lengths can be confirmed with our Kolkata sales desk.",
     material: "Aluminium",
-    image: "product image box/3.jpg.jpeg",
+    image: "assets/images/products/top-aluminium-section.webp",
+    imageWidth: 617,
+    imageHeight: 772,
+    alt: "Top aluminium section profile for sliding windows and doors at Grand Hardware Kolkata",
     profileType: "top"
   },
   {
     id: "bottom-section",
-    name: "Bottom Aluminum Section",
-    category: "Aluminum Sections",
-    isAluminumSection: true,
+    slug: "bottom-section",
+    name: "Bottom Aluminium Section",
+    category: "Aluminium Sections",
+    isAluminiumSection: true,
     shortDesc: "Heavy-duty bottom track profile with integrated roller groove for sliding window and door sashes.",
-    fullDesc: "The Bottom Aluminum Section forms the load-bearing lower track for sliding door and window systems. It is engineered with precision-formed internal grooves to accommodate heavy-duty roller wheels, ensuring effortless panel sliding and reliable drainage performance.",
+    fullDesc: "The Bottom Aluminium Section forms the load-bearing lower track for sliding door and window systems. It features internal grooves suited to sliding roller wheels, helping panels glide reliably with steady drainage performance.",
     applications: [
-      "Sliding Window Lower Tracks",
-      "Balcony & Patio Sliding Door Tracks",
-      "Commercial Entrance Sliding Systems",
-      "Heavy Glass Partition Base Rails"
+      "Sliding window lower tracks",
+      "Balcony and patio sliding door tracks",
+      "Commercial entrance sliding systems",
+      "Glass partition base rails"
     ],
     features: [
-      "High load-bearing structural integrity",
-      "Precision roller track groove for low-friction operation",
-      "Weather-resistant anodized/powder-coated metal surface",
-      "Easy installation with standard structural fasteners"
+      "Load-bearing lower track extrusion",
+      "Formed roller groove for smooth panel movement",
+      "Available in mill, anodized or powder-coated finishes",
+      "Installs with standard fabrication fasteners"
     ],
-    specs: "Available specifications can be confirmed with our sales team.",
+    specs: "Exact sizes, wall thicknesses and lengths can be confirmed with our Kolkata sales desk.",
     material: "Aluminium",
-    image: "product image box/4.jpg.jpeg",
+    image: "assets/images/products/bottom-aluminium-section.webp",
+    imageWidth: 550,
+    imageHeight: 550,
+    alt: "Bottom aluminium track section with roller groove from Grand Hardware Kolkata",
     profileType: "bottom"
   },
   {
     id: "a-section",
+    slug: "a-section",
     name: "A Section",
-    category: "Aluminum Sections",
-    isAluminumSection: true,
-    shortDesc: "Versatile A-style architectural profile for mullion joints, structural framing, and corner reinforcement.",
-    fullDesc: "The A Section aluminum profile is specially engineered for structural framing, window mullion connections, and decorative joint covers. Its distinctive profile geometry provides high torsional rigidity while offering a clean, contemporary visual finish.",
+    category: "Aluminium Sections",
+    isAluminiumSection: true,
+    shortDesc: "Versatile A-style architectural profile for mullion joints, structural framing and corner reinforcement.",
+    fullDesc: "The A Section aluminium profile is used for structural framing, window mullion connections, and clean joint covers. Its A-shaped geometry adds rigidity while offering a neat architectural finish for modern interiors and shopfronts.",
     applications: [
-      "Window & Door Frame Mullions",
-      "Architectural Wall Partition Joint Caps",
-      "Curtain Wall Framing Connections",
-      "Custom Metal Fabrication & Enclosures"
+      "Window and door frame mullions",
+      "Architectural partition joint caps",
+      "Framing connections for commercial glazing",
+      "Custom metal fabrication and enclosures"
     ],
     features: [
-      "Distinctive A-shape geometry for enhanced structural strength",
-      "Clean metallic finish suitable for modern interiors",
-      "Lightweight yet robust extruded construction",
-      "Compatible with standard aluminum corner keys and bracket fittings"
+      "Distinctive A-shape geometry for structural strength",
+      "Clean metallic finish suited to modern interiors",
+      "Lightweight yet sturdy extruded construction",
+      "Compatible with standard corner keys and brackets"
     ],
-    specs: "Available specifications can be confirmed with our sales team.",
+    specs: "Exact sizes, wall thicknesses and lengths can be confirmed with our Kolkata sales desk.",
     material: "Aluminium",
-    image: "product image box/1.jpg.jpeg",
+    image: "assets/images/products/aluminium-window-profiles.webp",
+    imageWidth: 736,
+    imageHeight: 982,
+    alt: "A Section architectural aluminium framing profile supplied by Grand Hardware",
     profileType: "asection"
   },
   {
     id: "runner",
-    name: "Runner Aluminum Section",
-    category: "Aluminum Sections",
-    isAluminumSection: true,
-    shortDesc: "Smooth dual-track guide runner extrusion for multi-panel sliding doors and heavy partition frames.",
-    fullDesc: "The Runner Aluminum Section is designed to accommodate multi-track sliding panels in residential and commercial spaces. Featuring dual precision-formed guide channels, it delivers exceptional stability, preventing panel wobble and ensuring effortless sliding movement.",
+    slug: "runner",
+    name: "Runner Aluminium Section",
+    category: "Aluminium Sections",
+    isAluminiumSection: true,
+    shortDesc: "Dual-track guide runner extrusion for multi-panel sliding doors and partition frames.",
+    fullDesc: "The Runner Aluminium Section accommodates multi-track sliding panels in residential and commercial spaces. Its guide channels provide stability, reduce panel wobble and support effortless sliding movement.",
     applications: [
-      "Multi-panel Sliding Patio Doors",
-      "Wardrobe & Cabinet Sliding Doors",
-      "Commercial Glass Partition Systems",
-      "Showroom Display Tracks"
+      "Multi-panel sliding patio doors",
+      "Wardrobe and cabinet sliding doors",
+      "Commercial glass partition systems",
+      "Showroom display tracks"
     ],
     features: [
       "Dual-channel guide track extrusion",
-      "Optimized geometry to reduce sliding friction and noise",
-      "Resistant to bending, warping, and surface wear",
-      "Available for bulk fabrication requirements"
+      "Geometry designed to reduce sliding friction",
+      "Resistant to bending, warping and surface wear",
+      "Available for single and bulk fabrication orders"
     ],
-    specs: "Available specifications can be confirmed with our sales team.",
+    specs: "Exact sizes, wall thicknesses and lengths can be confirmed with our Kolkata sales desk.",
     material: "Aluminium",
-    image: "product image box/5.jpg.jpeg",
+    image: "assets/images/products/sliding-runner-section.webp",
+    imageWidth: 736,
+    imageHeight: 920,
+    alt: "Runner aluminium sliding guide track section in Kolkata",
     profileType: "runner"
   },
   {
     id: "inter-lock",
+    slug: "inter-lock",
     name: "Inter Lock Section",
-    category: "Aluminum Sections",
-    isAluminumSection: true,
-    shortDesc: "Interlocking vertical sash profile providing weather sealing, dust protection, and structural sash connection.",
-    fullDesc: "The Inter Lock Section is designed for the meeting stiles of sliding windows and doors. When panels close, opposing Inter Lock profiles mesh together seamlessly to form a tight seal against wind, dust, rainwater, and noise intrusion.",
+    category: "Aluminium Sections",
+    isAluminiumSection: true,
+    shortDesc: "Interlocking vertical sash profile for weather sealing, dust protection and sash connection.",
+    fullDesc: "The Inter Lock Section is used on meeting stiles of sliding windows and doors. When panels close, opposing Inter Lock profiles engage to help block wind, dust, rainwater and outside noise.",
     applications: [
-      "Sliding Window Meeting Stiles",
-      "Sliding Door Interlocking Sash Edges",
-      "Acoustic Glass Partition Seals",
-      "Weather-tight External Glazing"
+      "Sliding window meeting stiles",
+      "Sliding door interlocking sash edges",
+      "Acoustic glass partition seals",
+      "Exterior sliding glazing"
     ],
     features: [
-      "Precision interlocking lip profile",
-      "Accommodates brush seals and rubber weather-stripping gaskets",
-      "Enhances structural stability when windows/doors are locked",
-      "Durable extruded aluminium composition"
+      "Precision interlocking lip geometry",
+      "Supports brush seals and rubber weather gaskets",
+      "Adds stability when sliding panels are locked",
+      "Durable extruded aluminium profile"
     ],
-    specs: "Available specifications can be confirmed with our sales team.",
+    specs: "Exact sizes, wall thicknesses and lengths can be confirmed with our Kolkata sales desk.",
     material: "Aluminium",
-    image: "product image box/2.jpg.jpeg",
+    image: "assets/images/products/aluminium-door-window-profiles.webp",
+    imageWidth: 736,
+    imageHeight: 982,
+    alt: "Inter Lock aluminium sash profile for sliding windows and doors",
     profileType: "interlock"
   },
   {
     id: "t-clip",
+    slug: "t-clip",
     name: "T-Clip Section",
-    category: "Aluminum Sections",
-    isAluminumSection: true,
-    shortDesc: "T-shaped retention clip extrusion for glass glazing, trim fastening, and panel securing.",
-    fullDesc: "The T-Clip Section is a high-utility T-profile designed for glass glazing retainers, panel mounting, and architectural trim fixings. Its T-stem enables secure snap-in or screw-fixed installation across aluminum window and door frames.",
+    category: "Aluminium Sections",
+    isAluminiumSection: true,
+    shortDesc: "T-shaped retention clip extrusion for glass glazing, trim fastening and panel securing.",
+    fullDesc: "The T-Clip Section is a versatile T-profile used for glass glazing retainers, panel mounting and architectural trim fixings. Its T-stem allows secure snap-in or screw-fixed installation across aluminium window and door frames.",
     applications: [
-      "Glass Panel Glazing Clips",
-      "Ceiling Tile & Panel Framing",
-      "Decorative Architectural Trim Strips",
-      "Structural Frame Panel Retention"
+      "Glass panel glazing clips",
+      "Ceiling tile and panel framing",
+      "Decorative architectural trim strips",
+      "Frame panel retention"
     ],
     features: [
-      "Precision T-bar geometry for positive clip retention",
-      "Easy cut-to-length installation",
-      "Corrosion-proof aluminum alloy construction",
-      "Clean finished appearance"
+      "Precision T-bar geometry for positive retention",
+      "Straightforward cut-to-length installation",
+      "Corrosion-resistant aluminium construction",
+      "Clean finished edge appearance"
     ],
-    specs: "Available specifications can be confirmed with our sales team.",
+    specs: "Exact sizes, wall thicknesses and lengths can be confirmed with our Kolkata sales desk.",
     material: "Aluminium",
-    image: "product image box/7.jpg.jpeg",
+    image: "assets/images/products/t-clip-industrial-profile.webp",
+    imageWidth: 598,
+    imageHeight: 900,
+    alt: "T-Clip aluminium retention profile for glazing and trim work",
     profileType: "tclip"
   },
   {
     id: "angle",
-    name: "Aluminum Angle Section",
-    category: "Aluminum Sections",
-    isAluminumSection: true,
-    shortDesc: "Standard L-shaped structural angle section for frame corner joints, brackets, and general metalwork.",
-    fullDesc: "The Aluminum Angle Section is a core structural component in aluminum fabrication. Featuring precise 90-degree L-shaped geometry, it is widely utilized for frame corner reinforcements, mounting brackets, edge protection, and custom metal structural frameworks.",
+    slug: "angle",
+    name: "Aluminium Angle Section",
+    category: "Aluminium Sections",
+    isAluminiumSection: true,
+    shortDesc: "Standard L-shaped structural angle section for corner joints, brackets and general metalwork.",
+    fullDesc: "The Aluminium Angle Section is a staple component in aluminium fabrication. Featuring clean 90-degree L-shaped geometry, it is widely used for frame corner reinforcements, mounting brackets, edge protection and custom structural work.",
     applications: [
-      "Window & Door Frame Corner Brackets",
-      "Structural Framework Reinforcement",
-      "Shelf Supports & Equipment Mounting",
-      "Architectural Edge Trim & Covers"
+      "Window and door frame corner brackets",
+      "Structural framework reinforcement",
+      "Shelf supports and mounting hardware",
+      "Architectural edge trim and protection"
     ],
     features: [
       "Rigid 90-degree extruded L-profile",
-      "Excellent strength-to-weight ratio",
-      "Easy to drill, cut, weld, and fasten",
-      "Suitable for indoor and outdoor structural applications"
+      "Strong strength-to-weight ratio",
+      "Easy to drill, cut and fasten",
+      "Suited to indoor and outdoor fabrication"
     ],
-    specs: "Available specifications can be confirmed with our sales team.",
+    specs: "Exact sizes, wall thicknesses and lengths can be confirmed with our Kolkata sales desk.",
     material: "Aluminium",
-    image: "product image box/9.jpg.jpeg",
+    image: "assets/images/products/aluminium-angle-section.webp",
+    imageWidth: 736,
+    imageHeight: 736,
+    alt: "L-shaped aluminium angle section for brackets and framing at Grand Hardware",
     profileType: "angle"
   },
   {
     id: "square-tube",
-    name: "Aluminum Square Tube",
-    category: "Aluminum Sections",
-    isAluminumSection: true,
-    shortDesc: "Hollow square extrusion section for robust structural posts, partition framing, and metal structures.",
-    fullDesc: "The Aluminum Square Tube is a hollow box-section extrusion offering exceptional bending stiffness and torsional resistance. Ideal for load-bearing posts, architectural partition grids, modular furniture frames, and commercial display structures.",
+    slug: "square-tube",
+    name: "Aluminium Square Tube",
+    category: "Aluminium Sections",
+    isAluminiumSection: true,
+    shortDesc: "Hollow square extrusion for structural posts, partition framing and fabricated structures.",
+    fullDesc: "The Aluminium Square Tube is a hollow box-section extrusion suited to posts, architectural partition grids, modular furniture frames and commercial display structures where rigidity and clean lines matter.",
     applications: [
-      "Structural Support Posts & Columns",
-      "Office Partition Frame Grids",
-      "Racks, Furniture & Workbench Frames",
-      "Railing & Balustrade Enclosures"
+      "Support posts and partition uprights",
+      "Office partition frame grids",
+      "Display racks, furniture and workbench frames",
+      "Architectural enclosures and railings"
     ],
     features: [
-      "Uniform wall thickness for reliable strength",
-      "Hollow box section for concealed wiring or internal stiffeners",
-      "Sleek metallic visual finish",
-      "High dimensional accuracy"
+      "Uniform hollow box-section geometry",
+      "Allows concealed routing or internal stiffeners",
+      "Clean metallic finish for visible frames",
+      "High dimensional consistency for fabrication"
     ],
-    specs: "Available specifications can be confirmed with our sales team.",
+    specs: "Exact sizes, wall thicknesses and lengths can be confirmed with our Kolkata sales desk.",
     material: "Aluminium",
-    image: "product image box/8.jpg.jpeg",
+    image: "assets/images/products/square-tube-channel.webp",
+    imageWidth: 736,
+    imageHeight: 736,
+    alt: "Hollow aluminium square tube box section stocked in Kolkata",
     profileType: "squaretube"
   },
   {
     id: "muslim",
+    slug: "muslim",
     name: "Muslim Section",
-    category: "Aluminum Sections",
-    isAluminumSection: true,
-    shortDesc: "Specialized aluminum partition section profile extensively used in commercial office glass partitions.",
-    fullDesc: "The Muslim Section is a popular architectural section widely specified across India for commercial glass partitions, aluminum door mullions, and office cabin frames. Designed with specialized clip slots, it allows rapid insertion of glass panes and aluminum composite panels.",
+    category: "Aluminium Sections",
+    isAluminiumSection: true,
+    shortDesc: "Widely used aluminium partition section for commercial office glass partitions and door mullions.",
+    fullDesc: "The Muslim Section is a standard architectural profile specified across India for commercial glass partitions, aluminium door mullions and office cabin frames. Built with clip slots, it enables clean fitting of glass panes and composite panels.",
     applications: [
-      "Office Cabin Glass Partitions",
-      "Commercial Door Frame Mullions",
-      "Aluminum Composite Panel (ACP) Framing",
-      "Interior Shopfront Divisions"
+      "Office cabin glass partitions",
+      "Commercial door frame mullions",
+      "Aluminium composite panel (ACP) framing",
+      "Shopfront interior divisions"
     ],
     features: [
       "Industry-standard partition profile geometry",
-      "Designed for quick snap-fitting glass bead channels",
-      "High structural rigidity for tall partition heights",
+      "Designed for snap-fit glass bead channels",
+      "Reliable rigidity for full-height partitions",
       "Compatible with standard door hinges and hardware"
     ],
-    specs: "Available specifications can be confirmed with our sales team.",
+    specs: "Exact sizes, wall thicknesses and lengths can be confirmed with our Kolkata sales desk.",
     material: "Aluminium",
-    image: "product image box/3.jpg.jpeg",
+    image: "assets/images/products/top-aluminium-section.webp",
+    imageWidth: 617,
+    imageHeight: 772,
+    alt: "Muslim section aluminium profile for office glass partitions",
     profileType: "muslim"
   },
   {
     id: "euro-section",
+    slug: "euro-section",
     name: "EURO Section",
-    category: "Aluminum Sections",
-    isAluminumSection: true,
-    shortDesc: "Premium European groove window profile system for modern acoustic and thermal window frames.",
-    fullDesc: "The EURO Section represents advanced window and door profile technology featuring standardized Euro-groove hardware slots. Designed for high-performance architectural projects requiring superior sealing, multi-point locking hardware, and refined aesthetic lines.",
+    category: "Aluminium Sections",
+    isAluminiumSection: true,
+    shortDesc: "European groove window profile system for modern casement and acoustic glazing frames.",
+    fullDesc: "The EURO Section brings standardized Euro-groove hardware compatibility to architectural windows and doors. It is suited to projects requiring multi-point locking hardware, clean sightlines and dependable sealing.",
     applications: [
-      "Casement & Tilt-and-Turn Windows",
-      "High-End Residential Glazing",
-      "Commercial Curtain Walls",
-      "Acoustic Insulated Door Systems"
+      "Casement and tilt-and-turn windows",
+      "Modern residential glazing",
+      "Commercial facade framing",
+      "Acoustic door and window assemblies"
     ],
     features: [
-      "Standard Euro-groove channel for multi-point lock compatibility",
-      "Optimized multi-chamber thermal performance",
-      "Superior acoustic insulation capabilities",
-      "Sleek architectural design for luxury projects"
+      "Standard Euro-groove channel for multi-point locks",
+      "Designed for modern sealing and gasket systems",
+      "Clean architectural sightlines",
+      "Suited to residential and commercial projects"
     ],
-    specs: "Available specifications can be confirmed with our sales team.",
+    specs: "Exact sizes, wall thicknesses and lengths can be confirmed with our Kolkata sales desk.",
     material: "Aluminium",
-    image: "product image box/6.jpg.jpeg",
+    image: "assets/images/products/euro-section-hardware.webp",
+    imageWidth: 736,
+    imageHeight: 914,
+    alt: "EURO groove architectural aluminium window section in Kolkata",
     profileType: "euro"
   },
-
-  // ----------------------------------------------------
-  // ADDITIONAL CATALOG RANGE (PRESERVED & EXPANDED)
-  // ----------------------------------------------------
   {
     id: "window-profiles",
+    slug: "window-profiles",
     name: "Aluminium Window Profiles",
     category: "Door & Window Profiles",
-    isAluminumSection: false,
-    shortDesc: "Complete range of window section profiles for casement, sliding, and fixed glass window frames.",
-    fullDesc: "Our Aluminium Window Profiles provide durable, weather-resistant structural solutions for residential buildings, office complexes, and industrial sites.",
-    applications: ["Residential Window Frames", "Office Glass Windows", "Fixed Skylights"],
-    features: ["Weather sealed", "Low maintenance", "High strength"],
-    specs: "Available specifications can be confirmed with our sales team.",
+    isAluminiumSection: false,
+    shortDesc: "Range of window section profiles for casement, sliding and fixed glass window frames.",
+    fullDesc: "Our Aluminium Window Profiles provide durable, low-maintenance structural framing for residential buildings, office complexes and commercial spaces across Kolkata and India.",
+    applications: [
+      "Residential window frames",
+      "Office glass windows",
+      "Fixed glazing and skylights"
+    ],
+    features: [
+      "Weather-resistant framing",
+      "Low maintenance over long service life",
+      "Multiple finishes available on enquiry"
+    ],
+    specs: "Exact sizes, wall thicknesses and lengths can be confirmed with our Kolkata sales desk.",
     material: "Aluminium",
-    image: "product image box/1.jpg.jpeg",
+    image: "assets/images/products/aluminium-window-profiles.webp",
+    imageWidth: 736,
+    imageHeight: 982,
+    alt: "Aluminium window frame profiles supplied by Grand Hardware Kolkata",
     profileType: "window"
   },
   {
     id: "door-window-profiles",
+    slug: "door-window-profiles",
     name: "Aluminium Door & Window Profiles",
     category: "Door & Window Profiles",
-    isAluminumSection: false,
-    shortDesc: "Integrated profile systems for swing doors, sliding glass entrances, and architectural frames.",
-    fullDesc: "High-grade aluminium door and window frame profiles built to handle daily commercial traffic and withstand elemental exposure.",
-    applications: ["Commercial Entrances", "Balcony Doors", "Shopfront Frames"],
-    features: ["Heavy-duty wall thickness", "Anodized surface finish", "Smooth hinge mounting"],
-    specs: "Available specifications can be confirmed with our sales team.",
+    isAluminiumSection: false,
+    shortDesc: "Integrated profile systems for swing doors, sliding glass entrances and architectural frames.",
+    fullDesc: "Architectural aluminium door and window frame profiles built to handle regular residential and commercial traffic while standing up to Kolkata's climate.",
+    applications: [
+      "Commercial entrances",
+      "Balcony doors",
+      "Shopfront glazing frames"
+    ],
+    features: [
+      "Sturdy frame sections",
+      "Anodized and powder-coated finish options",
+      "Compatible with standard hinges and locks"
+    ],
+    specs: "Exact sizes, wall thicknesses and lengths can be confirmed with our Kolkata sales desk.",
     material: "Aluminium",
-    image: "product image box/2.jpg.jpeg",
+    image: "assets/images/products/aluminium-door-window-profiles.webp",
+    imageWidth: 736,
+    imageHeight: 982,
+    alt: "Aluminium door and window profiles for residential and commercial projects",
     profileType: "door"
   },
   {
     id: "sliding-profiles",
+    slug: "sliding-profiles",
     name: "Aluminium Sliding Profiles",
     category: "Door & Window Profiles",
-    isAluminumSection: false,
-    shortDesc: "2-track and 3-track sliding window systems with integrated mosquito mesh tracks.",
-    fullDesc: "Versatile sliding profile kits engineered for modern balcony enclosures, patio doors, and office partitions.",
-    applications: ["Balcony Enclosures", "Patio Sliding Doors", "Residential Windows"],
-    features: ["Integrated mesh track", "Drainage weep holes", "Smooth glide track design"],
-    specs: "Available specifications can be confirmed with our sales team.",
+    isAluminiumSection: false,
+    shortDesc: "2-track and 3-track sliding window profile systems with mosquito mesh track options.",
+    fullDesc: "Versatile sliding profile systems suitable for modern balcony enclosures, patio doors, residential windows and office glass partitions.",
+    applications: [
+      "Balcony enclosures",
+      "Patio sliding doors",
+      "Residential sliding windows"
+    ],
+    features: [
+      "Mesh track configuration options",
+      "Built for smooth roller travel",
+      "Available for single homes and bulk projects"
+    ],
+    specs: "Exact sizes, wall thicknesses and lengths can be confirmed with our Kolkata sales desk.",
     material: "Aluminium",
-    image: "product image box/5.jpg.jpeg",
+    image: "assets/images/products/sliding-runner-section.webp",
+    imageWidth: 736,
+    imageHeight: 920,
+    alt: "2-track and 3-track aluminium sliding profiles at Grand Hardware",
     profileType: "runner"
   },
   {
     id: "hardware-fittings",
+    slug: "hardware-fittings",
     name: "Aluminium Hardware Fittings",
     category: "Hardware Fittings",
-    isAluminumSection: false,
-    shortDesc: "Comprehensive collection of window handles, door hinges, sliding rollers, and friction stays.",
-    fullDesc: "Premium hardware accessories and fittings designed specifically for seamless integration with aluminum doors, windows, and partitions.",
-    applications: ["Door & Window Assembly", "Sliding Door Roller Repair", "Cabinet Fitting"],
-    features: ["Precision mechanical movement", "Corrosion resistant coating", "Ergonomic designs"],
-    specs: "Available specifications can be confirmed with our sales team.",
+    isAluminiumSection: false,
+    shortDesc: "Window handles, door hinges, sliding rollers, friction stays and fabrication accessories.",
+    fullDesc: "Hardware accessories and fittings sourced for dependable integration with aluminium doors, windows, partitions and cabinets.",
+    applications: [
+      "Door and window assembly",
+      "Sliding roller and track replacement",
+      "Cabinet and partition fitting"
+    ],
+    features: [
+      "Practical mechanical reliability",
+      "Corrosion-resistant finishes",
+      "Compatible with common aluminium profiles"
+    ],
+    specs: "Available models and finishes can be confirmed with our Kolkata sales desk.",
     material: "Aluminium & Stainless Steel",
-    image: "product image box/6.jpg.jpeg",
+    image: "assets/images/products/euro-section-hardware.webp",
+    imageWidth: 736,
+    imageHeight: 914,
+    alt: "Aluminium door and window hardware fittings available at Grand Hardware Kolkata",
     profileType: "hardware"
   },
   {
     id: "industrial-profiles",
+    slug: "industrial-profiles",
     name: "Industrial Aluminium Profiles",
-    category: "Aluminum Sections",
-    isAluminumSection: false,
-    shortDesc: "Heavy-duty T-slot and structural aluminum extrusions for machine frames and automation rigs.",
-    fullDesc: "Modular structural aluminium profiles specified for industrial automation, conveyor frames, machine guards, and custom fabrication rigs.",
-    applications: ["Machine Enclosures", "Conveyor Systems", "Workstation Assemblies"],
-    features: ["Modular T-slot mounting", "High structural rigidity", "Standard T-nut compatibility"],
-    specs: "Available specifications can be confirmed with our sales team.",
+    category: "Aluminium Sections",
+    isAluminiumSection: false,
+    shortDesc: "Heavy-duty structural aluminium extrusions for fabrication rigs, guards and enclosures.",
+    fullDesc: "Structural aluminium profiles supplied for industrial fabrication, workstation frames, machine guards and custom project builds.",
+    applications: [
+      "Machine enclosures and guards",
+      "Conveyor and frame assemblies",
+      "Custom workshop structures"
+    ],
+    features: [
+      "High structural rigidity",
+      "Modular assembly compatibility",
+      "Bulk supply enquiries welcome"
+    ],
+    specs: "Exact sizes, wall thicknesses and lengths can be confirmed with our Kolkata sales desk.",
     material: "Aluminium",
-    image: "product image box/7.jpg.jpeg",
+    image: "assets/images/products/t-clip-industrial-profile.webp",
+    imageWidth: 598,
+    imageHeight: 900,
+    alt: "Industrial aluminium profiles and structural extrusions from Grand Hardware",
     profileType: "squaretube"
   },
   {
     id: "aluminium-channels",
+    slug: "aluminium-channels",
     name: "Aluminium Channels",
-    category: "Aluminum Sections",
-    isAluminumSection: false,
-    shortDesc: "U-channel extrusions for edge protection, glass framing, and structural rail channels.",
-    fullDesc: "Standard and custom U-channel aluminium sections suitable for perimeter framing, glass capping, and structural channel support.",
-    applications: ["Glass Edge Protection", "Partition Base Channels", "Structural U-Rails"],
-    features: ["Uniform channel dimensions", "Clean metallic surface", "Easy handling"],
-    specs: "Available specifications can be confirmed with our sales team.",
+    category: "Aluminium Sections",
+    isAluminiumSection: false,
+    shortDesc: "U-channel extrusions for glass edge protection, framing and structural rail applications.",
+    fullDesc: "Standard U-channel aluminium sections suited to perimeter framing, glass edge capping, partition base tracks and general architectural work.",
+    applications: [
+      "Glass edge protection",
+      "Partition base channels",
+      "Structural U-rails and trims"
+    ],
+    features: [
+      "Consistent channel geometry",
+      "Clean metallic finish",
+      "Easy handling and cutting"
+    ],
+    specs: "Exact sizes, wall thicknesses and lengths can be confirmed with our Kolkata sales desk.",
     material: "Aluminium",
-    image: "product image box/8.jpg.jpeg",
+    image: "assets/images/products/square-tube-channel.webp",
+    imageWidth: 736,
+    imageHeight: 736,
+    alt: "Aluminium U-channels for glass edging and partition framing",
     profileType: "top"
   },
   {
     id: "kitchen-fittings",
+    slug: "kitchen-fittings",
     name: "Kitchen Storage Fittings",
     category: "Hardware Fittings",
-    isAluminumSection: false,
-    shortDesc: "Modular aluminum and stainless steel pull-out baskets, cabinet profiles, and hardware accessories.",
-    fullDesc: "Modern modular kitchen accessories including profile handles, carcass edging, and pull-out storage solutions.",
-    applications: ["Modular Kitchen Cabinets", "Drawer Profile Handles", "Pantry Storage Units"],
-    features: ["Rust-proof construction", "Sleek modern aesthetics", "High load capacity"],
-    specs: "Available specifications can be confirmed with our sales team.",
+    isAluminiumSection: false,
+    shortDesc: "Modular aluminium and steel pull-out baskets, profile handles and cabinet fittings.",
+    fullDesc: "Practical modular kitchen hardware including cabinet profile handles, edging solutions and pull-out storage fittings for home interiors.",
+    applications: [
+      "Modular kitchen cabinets",
+      "Drawer profile handles",
+      "Pantry storage units"
+    ],
+    features: [
+      "Rust-resistant construction",
+      "Clean modern cabinet appearance",
+      "Matched fittings available at our Grant Street store"
+    ],
+    specs: "Available models and finishes can be confirmed with our Kolkata sales desk.",
     material: "Aluminium & Steel",
-    image: "product image box/6145209314604421810.jpg",
+    image: "assets/images/products/kitchen-storage-fittings.webp",
+    imageWidth: 800,
+    imageHeight: 1186,
+    alt: "Modular kitchen storage fittings and profile handles at Grand Hardware Kolkata",
     profileType: "hardware"
   }
 ];
 
-// Helper functions for easy data access
 function getAllProducts() {
   return PRODUCTS_DATA;
 }
@@ -360,14 +490,14 @@ function getProductById(id) {
   return PRODUCTS_DATA.find(p => p.id === id) || null;
 }
 
-function getAluminumSections() {
-  return PRODUCTS_DATA.filter(p => p.isAluminumSection);
-}
-
 function getRelatedProducts(currentId, limit = 4) {
   const current = getProductById(currentId);
   if (!current) return PRODUCTS_DATA.slice(0, limit);
-  return PRODUCTS_DATA
-    .filter(p => p.id !== currentId && (p.category === current.category || p.isAluminumSection))
-    .slice(0, limit);
+  const sameCat = PRODUCTS_DATA.filter(p => p.id !== currentId && p.category === current.category);
+  const others = PRODUCTS_DATA.filter(p => p.id !== currentId && p.category !== current.category);
+  return [...sameCat, ...others].slice(0, limit);
+}
+
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = { SITE_CONFIG, PRODUCTS_DATA, getAllProducts, getProductById, getRelatedProducts };
 }

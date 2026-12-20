@@ -1,0 +1,21 @@
+{
+  "name": "Grand Hardware — House of Aluminium",
+  "short_name": "Grand Hardware",
+  "description": "Aluminium profiles, architectural sections, channels and hardware fittings supplier in Kolkata since 1990.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#14181E",
+  "theme_color": "#14181E",
+  "icons": [
+    {
+      "src": "/assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

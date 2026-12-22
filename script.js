@@ -279,7 +279,9 @@ if (mascotWidget) {
 // Global Escape key handler
 document.addEventListener('keydown', (event) => {
   if (event.key !== 'Escape') return;
-  if (quoteModal?.classList.contains('is-active')) {
+  if (quoteListModal?.classList.contains('is-active')) {
+    closeQuoteListDrawer();
+  } else if (quoteModal?.classList.contains('is-active')) {
     window.closeQuoteModal();
   } else if (mascotPanel && !mascotPanel.hidden) {
     mascotPanel.hidden = true;
@@ -290,3 +292,159 @@ document.addEventListener('keydown', (event) => {
     menuButton?.focus();
   }
 });
+
+// Multi-Item Wholesale Quote List (persisted via localStorage)
+const QUOTE_LIST_KEY = 'gh_quote_list_v1';
+const quoteListPill = document.getElementById('quoteListPill');
+const quoteListCount = document.getElementById('quoteListCount');
+const quoteListModal = document.getElementById('quoteListModal');
+const quoteListItemsEl = document.getElementById('quoteListItems');
+const quoteListCloseBtn = document.getElementById('closeQuoteListBtn');
+const quoteListClearBtn = document.getElementById('clearQuoteListBtn');
+const quoteListForm = document.getElementById('quoteListForm');
+
+function readQuoteList() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(QUOTE_LIST_KEY) || '[]');
+    return Array.isArray(raw) ? raw : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function saveQuoteList(items) {
+  try {
+    localStorage.setItem(QUOTE_LIST_KEY, JSON.stringify(items));
+  } catch (e) {}
+  syncQuoteListUI();
+}
+
+function syncQuoteListUI() {
+  const items = readQuoteList();
+  const ids = new Set(items.map((i) => i.id));
+  document.querySelectorAll('[data-add-quote]').forEach((btn) => {
+    const added = ids.has(btn.dataset.addQuote);
+    btn.classList.toggle('is-added', added);
+    btn.setAttribute('aria-pressed', String(added));
+    btn.textContent = added ? '✓ In Quote List' : '+ Add to Quote List';
+  });
+  if (quoteListPill && quoteListCount) {
+    quoteListCount.textContent = String(items.length);
+    quoteListPill.hidden = items.length === 0;
+  }
+}
+
+function renderQuoteListDrawer() {
+  if (!quoteListItemsEl) return;
+  const items = readQuoteList();
+  if (items.length === 0) {
+    quoteListItemsEl.innerHTML = '<li class="quote-drawer-empty">Your quote list is empty. Add profiles from the catalog to send one combined enquiry.</li>';
+    return;
+  }
+  quoteListItemsEl.innerHTML = items
+    .map(
+      (item, idx) => `
+      <li class="quote-drawer-item">
+        <strong>${item.name}</strong>
+        <input type="text" value="${item.qty || ''}" placeholder="Qty/len" aria-label="Quantity or length for ${item.name}" data-quote-qty="${idx}">
+        <button type="button" class="quote-drawer-remove" aria-label="Remove ${item.name}" data-quote-remove="${item.id}">&times;</button>
+      </li>`
+    )
+    .join('');
+}
+
+function openQuoteListDrawer() {
+  if (!quoteListModal) return;
+  renderQuoteListDrawer();
+  quoteListModal.classList.add('is-active');
+  quoteListModal.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeQuoteListDrawer() {
+  if (!quoteListModal) return;
+  quoteListModal.classList.remove('is-active');
+  quoteListModal.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+}
+
+window.syncQuoteListUI = syncQuoteListUI;
+
+document.addEventListener('click', (event) => {
+  const addBtn = event.target.closest('[data-add-quote]');
+  if (addBtn) {
+    const id = addBtn.dataset.addQuote;
+    const name = addBtn.dataset.quoteName || id;
+    const items = readQuoteList();
+    const exists = items.some((i) => i.id === id);
+    if (exists) {
+      saveQuoteList(items.filter((i) => i.id !== id));
+    } else {
+      items.push({ id, name, qty: '' });
+      saveQuoteList(items);
+      trackEvent('quote_list_add', { product: name });
+    }
+    return;
+  }
+
+  const removeBtn = event.target.closest('[data-quote-remove]');
+  if (removeBtn) {
+    saveQuoteList(readQuoteList().filter((i) => i.id !== removeBtn.dataset.quoteRemove));
+    renderQuoteListDrawer();
+  }
+});
+
+quoteListItemsEl?.addEventListener('input', (event) => {
+  const input = event.target.closest('[data-quote-qty]');
+  if (!input) return;
+  const idx = Number(input.dataset.quoteQty);
+  const items = readQuoteList();
+  if (items[idx]) {
+    items[idx].qty = input.value;
+    try {
+      localStorage.setItem(QUOTE_LIST_KEY, JSON.stringify(items));
+    } catch (e) {}
+  }
+});
+
+quoteListPill?.addEventListener('click', openQuoteListDrawer);
+quoteListCloseBtn?.addEventListener('click', closeQuoteListDrawer);
+quoteListModal?.addEventListener('click', (event) => {
+  if (event.target === quoteListModal) closeQuoteListDrawer();
+});
+quoteListClearBtn?.addEventListener('click', () => {
+  saveQuoteList([]);
+  renderQuoteListDrawer();
+});
+
+quoteListForm?.addEventListener('click', (event) => {
+  const trigger = event.target.closest('[data-list-submit]');
+  if (!trigger) return;
+  const items = readQuoteList();
+  if (items.length === 0) return;
+  if (!quoteListForm.reportValidity()) return;
+
+  const data = new FormData(quoteListForm);
+  const itemLines = items.map((i, n) => `${n + 1}. ${i.name}${i.qty ? ` (${i.qty})` : ''}`).join('\n');
+  const message = [
+    'Hello Grand Hardware,',
+    '',
+    'I would like a quote for the following items:',
+    itemLines,
+    '',
+    `Name: ${data.get('name')}`,
+    `Phone: ${data.get('phone')}`,
+    data.get('notes') ? `Notes: ${data.get('notes')}` : ''
+  ].filter(Boolean).join('\n');
+
+  if (trigger.dataset.listSubmit === 'whatsapp') {
+    trackEvent('quote_list_submit_whatsapp', { count: items.length });
+    window.open(`https://wa.me/${GH_WHATSAPP}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+  } else {
+    trackEvent('quote_list_submit_email', { count: items.length });
+    window.location.href = `mailto:${GH_EMAIL}?subject=${encodeURIComponent(`Bulk Quote Enquiry (${items.length} items)`)}&body=${encodeURIComponent(message)}`;
+  }
+  closeQuoteListDrawer();
+});
+
+syncQuoteListUI();

@@ -54,7 +54,10 @@ document.addEventListener('DOMContentLoaded', () => {
           </div>
           <h3><a href="${href}">${product.name}</a></h3>
           <p>${product.shortDesc}</p>
-          <a href="${href}" class="spec-item-link">View Details &amp; 3D Preview <span aria-hidden="true">&rarr;</span></a>
+          <div class="spec-item-actions">
+            <a href="${href}" class="spec-item-link">Details &amp; 3D <span aria-hidden="true">&rarr;</span></a>
+            <button type="button" class="btn-quote-add" data-add-quote="${product.id}" data-quote-name="${product.name}" aria-pressed="false">+ Add to Quote List</button>
+          </div>
         </div>
       </article>`;
   }
@@ -100,6 +103,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (emptyState) emptyState.style.display = 'none';
       if (filteredWrap) filteredWrap.style.display = 'block';
       if (filteredGrid) filteredGrid.innerHTML = filtered.map(createSpecRowCard).join('');
+      if (window.syncQuoteListUI) window.syncQuoteListUI();
     }
   }
 
@@ -159,6 +163,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (viewedProducts.length > 0) {
         grid.innerHTML = viewedProducts.map(createSpecRowCard).join('');
         wrap.style.display = 'block';
+        if (window.syncQuoteListUI) window.syncQuoteListUI();
       }
     } catch (err) {
       console.warn('Could not read recently viewed products:', err);

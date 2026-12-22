@@ -1,135 +1,220 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://grandhardware.in/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://grandhardware.in/assets/images/editorial-architectural-facade.webp</image:loc>
+      <image:title>Architectural aluminium sliding window facade</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://grandhardware.in/assets/images/grand-hardware-shopfront-kolkata.webp</image:loc>
+      <image:title>Grand Hardware storefront at 37 Grant Street Kolkata</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://grandhardware.in/assets/images/grand-hardware-aluminium-stock.webp</image:loc>
+      <image:title>Grand Hardware stacked aluminium profiles stock</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://grandhardware.in/products.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://grandhardware.in/about.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://grandhardware.in/assets/images/grand-hardware-shopfront-kolkata.webp</image:loc>
+      <image:title>Grand Hardware ALOM authorised dealer storefront</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://grandhardware.in/reviews.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://grandhardware.in/contact.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://grandhardware.in/products/top-section.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://grandhardware.in/assets/images/products/aluminium-track-profiles.webp</image:loc>
+      <image:title>Top Aluminium Section</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://grandhardware.in/products/bottom-section.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://grandhardware.in/assets/images/products/aluminium-track-profiles.webp</image:loc>
+      <image:title>Bottom Aluminium Section</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://grandhardware.in/products/a-section.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://grandhardware.in/assets/images/products/office-glass-partition.webp</image:loc>
+      <image:title>A Section</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://grandhardware.in/products/runner.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://grandhardware.in/assets/images/products/aluminium-track-profiles.webp</image:loc>
+      <image:title>Runner Aluminium Section</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://grandhardware.in/products/inter-lock.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://grandhardware.in/assets/images/products/euro-casement-window.webp</image:loc>
+      <image:title>Inter Lock Section</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://grandhardware.in/products/t-clip.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://grandhardware.in/assets/images/aluminium-extrusions-detail.webp</image:loc>
+      <image:title>T-Clip Section</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://grandhardware.in/products/angle.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://grandhardware.in/assets/images/products/aluminium-angles-tubes.webp</image:loc>
+      <image:title>Aluminium Angle Section</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://grandhardware.in/products/square-tube.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://grandhardware.in/assets/images/products/aluminium-angles-tubes.webp</image:loc>
+      <image:title>Aluminium Square Tube</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://grandhardware.in/products/muslim.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://grandhardware.in/assets/images/products/office-glass-partition.webp</image:loc>
+      <image:title>Muslim Section</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://grandhardware.in/products/euro-section.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://grandhardware.in/assets/images/products/euro-casement-window.webp</image:loc>
+      <image:title>EURO Section</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://grandhardware.in/products/industrial-profiles.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://grandhardware.in/assets/images/products/aluminium-stock-bundles.webp</image:loc>
+      <image:title>Industrial Aluminium Profiles</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://grandhardware.in/products/aluminium-channels.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://grandhardware.in/assets/images/products/aluminium-angles-tubes.webp</image:loc>
+      <image:title>Aluminium Channels</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://grandhardware.in/products/window-profiles.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://grandhardware.in/assets/images/products/euro-casement-window.webp</image:loc>
+      <image:title>Aluminium Window Profiles</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://grandhardware.in/products/door-window-profiles.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://grandhardware.in/assets/images/products/bottom-aluminium-section.webp</image:loc>
+      <image:title>Aluminium Door &amp; Window Profiles</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://grandhardware.in/products/sliding-profiles.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://grandhardware.in/assets/images/products/square-tube-channel.webp</image:loc>
+      <image:title>Aluminium Sliding Profiles</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://grandhardware.in/products/hardware-fittings.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://grandhardware.in/assets/images/products/aluminium-hardware-fittings.webp</image:loc>
+      <image:title>Aluminium Hardware Fittings</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://grandhardware.in/products/kitchen-fittings.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://grandhardware.in/assets/images/products/kitchen-aluminium-cabinets.webp</image:loc>
+      <image:title>Kitchen Storage Fittings</image:title>
+    </image:image>
   </url>
 </urlset>

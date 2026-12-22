@@ -14,10 +14,19 @@ const require = createRequire(import.meta.url);
 const { SITE_CONFIG, PRODUCTS_DATA, getRelatedProducts } = require("../products-data.js");
 
 const SITE_URL = "https://grandhardware.in";
-const LASTMOD = "2026-12-20";
+const LASTMOD = "2026-12-22";
 const GA4_ID = "G-HH9H60R9M6";
 const OG_IMAGE = `${SITE_URL}/assets/images/grand-hardware-og.jpg`;
+const OG_IMAGE_ALT = "Grand Hardware — Aluminium profiles, architectural sections and hardware fittings in Kolkata";
 const GOOGLE_REVIEWS_URL = SITE_CONFIG.googleReviewsUrl;
+
+function trimMetaDesc(str = "", max = 155) {
+  const clean = String(str).replace(/\s+/g, " ").trim();
+  if (clean.length <= max) return clean;
+  const sliced = clean.slice(0, max - 1);
+  const lastSpace = sliced.lastIndexOf(" ");
+  return (lastSpace > 80 ? sliced.slice(0, lastSpace) : sliced).replace(/[,;:\s]+$/, "") + ".";
+}
 
 function esc(str = "") {
   return String(str)
@@ -38,7 +47,8 @@ function ga4Snippet() {
   </script>`;
 }
 
-function buildHead({ title, description, canonical, base = "", ogType = "website", ogImage = OG_IMAGE, schema = null, extraMeta = "" }) {
+function buildHead({ title, description, canonical, base = "", ogType = "website", ogImage = OG_IMAGE, ogImageWidth = 1200, ogImageHeight = 630, ogImageAlt = OG_IMAGE_ALT, schema = null, extraMeta = "" }) {
+  const safeDesc = trimMetaDesc(description, 155);
   const jsonLd = schema
     ? `\n  <script type="application/ld+json">\n${JSON.stringify(schema, null, 2)
         .split("\n")
@@ -52,7 +62,7 @@ ${ga4Snippet()}
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#14181E">
   <title>${esc(title)}</title>
-  <meta name="description" content="${esc(description)}">
+  <meta name="description" content="${esc(safeDesc)}">
   <link rel="canonical" href="${esc(canonical)}">
 ${extraMeta}
   <!-- Open Graph -->
@@ -61,14 +71,18 @@ ${extraMeta}
   <meta property="og:locale" content="en_IN">
   <meta property="og:url" content="${esc(canonical)}">
   <meta property="og:title" content="${esc(title)}">
-  <meta property="og:description" content="${esc(description)}">
+  <meta property="og:description" content="${esc(safeDesc)}">
   <meta property="og:image" content="${esc(ogImage)}">
+  <meta property="og:image:width" content="${ogImageWidth}">
+  <meta property="og:image:height" content="${ogImageHeight}">
+  <meta property="og:image:alt" content="${esc(ogImageAlt)}">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${esc(title)}">
-  <meta name="twitter:description" content="${esc(description)}">
+  <meta name="twitter:description" content="${esc(safeDesc)}">
   <meta name="twitter:image" content="${esc(ogImage)}">
+  <meta name="twitter:image:alt" content="${esc(ogImageAlt)}">
 
   <!-- Geo Metadata -->
   <meta name="geo.region" content="IN-WB">
@@ -267,6 +281,99 @@ function buildProductCard(product, base = "") {
           </article>`;
 }
 
+function buildQuoteListDrawer(base = "") {
+  return `  <button type="button" id="quoteListPill" class="quote-list-pill" hidden aria-label="Open quote enquiry list">
+    <span>Quote List</span>
+    <span class="quote-list-badge" id="quoteListCount">0</span>
+  </button>
+  <div id="quoteListModal" class="modal-overlay" aria-hidden="true">
+    <div class="modal-container" role="dialog" aria-modal="true" aria-labelledby="quoteListTitle">
+      <button class="modal-close" id="closeQuoteListBtn" type="button" aria-label="Close quote list">&times;</button>
+      <div class="modal-header">
+        <p class="eyebrow">Multi-Item Enquiry</p>
+        <h3 id="quoteListTitle">Your Quote List</h3>
+        <p>Add optional lengths or quantities for each selected item, then send one consolidated enquiry on WhatsApp or email.</p>
+      </div>
+      <ul class="quote-drawer-items" id="quoteListItems"></ul>
+      <form class="contact-form modal-form" id="quoteListForm">
+        <label>Your Name
+          <input name="name" type="text" placeholder="e.g. Rajesh Mondal" autocomplete="name" required>
+        </label>
+        <label>Phone / WhatsApp
+          <input name="phone" type="tel" placeholder="+91 98765 43210" autocomplete="tel" required>
+        </label>
+        <label class="full-width">Notes (Finish / Delivery Location)
+          <input name="notes" type="text" placeholder="Optional finish, thickness or delivery city...">
+        </label>
+        <div class="contact-actions">
+          <button class="btn btn-whatsapp" type="button" data-list-submit="whatsapp">
+            <img class="icon" src="${base}assets/icons/whatsapp.svg" width="18" height="18" alt="">Send List on WhatsApp
+          </button>
+          <button class="btn btn-outline" type="button" data-list-submit="email">
+            <img class="icon" src="${base}assets/icons/gmail.svg" width="18" height="18" alt="">Send via Email
+          </button>
+          <button class="btn btn-outline btn-sm" type="button" id="clearQuoteListBtn">Clear List</button>
+        </div>
+      </form>
+    </div>
+  </div>`;
+}
+
+const BUYER_FAQS = [
+  {
+    q: "Where is Grand Hardware located in Kolkata?",
+    a: "Grand Hardware is located at 37 Grant Street, Near Elite Cinema (Opp. Hotel Heera), Dharmatala, Kolkata, West Bengal 700013 — right next to the Chandni Chowk hardware market."
+  },
+  {
+    q: "Do you supply aluminium profiles for both single home projects and bulk wholesale orders?",
+    a: "Yes. We assist homeowners, fabricators, architects and commercial contractors with single profile requirements as well as bulk wholesale project lists."
+  },
+  {
+    q: "Is Grand Hardware an authorised dealer of ALOM Extrusions?",
+    a: "Yes. Grand Hardware is an authorised dealer of ALOM Extrusions Limited at 37 Grant Street, Kolkata, supplying architectural aluminium sections, tracks, channels and matching hardware fittings."
+  },
+  {
+    q: "How can I check current aluminium profile prices, sizes or finishes?",
+    a: "Use the Request a Quote or Add to Quote List button to send your list directly via WhatsApp (+91 82405 22314) or email (grandhardware37@gmail.com). Our desk confirms live stock, finishes and pricing."
+  },
+  {
+    q: "Do you support delivery outside Kolkata?",
+    a: "Yes. We provide dispatch and delivery support across Kolkata, West Bengal and Pan-India for eligible orders. Share your city and quantity when requesting a quote."
+  }
+];
+
+function buildFaqSchema() {
+  return {
+    "@type": "FAQPage",
+    mainEntity: BUYER_FAQS.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a }
+    }))
+  };
+}
+
+function buildFaqSection(eyebrow = "Frequently Asked Questions", heading = "Questions buyers ask our Kolkata desk") {
+  return `    <section class="section section--alt" id="faq">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">${esc(eyebrow)}</p>
+            <h2>${esc(heading)}</h2>
+          </div>
+        </div>
+        <div class="faq-list">
+${BUYER_FAQS.map(
+  (f) => `          <details class="faq-item">
+            <summary>${esc(f.q)}</summary>
+            <p>${esc(f.a)}</p>
+          </details>`
+).join("\n")}
+        </div>
+      </div>
+    </section>`;
+}
+
 function buildSpecRowCard(product, idx, base = "") {
   const href = `${base}products/${product.slug}.html`;
   const num = String(idx + 1).padStart(2, "0");
@@ -281,7 +388,10 @@ function buildSpecRowCard(product, idx, base = "") {
               </div>
               <h3><a href="${href}">${esc(product.name)}</a></h3>
               <p>${esc(product.shortDesc)}</p>
-              <a href="${href}" class="spec-item-link">View Details &amp; 3D Preview <span aria-hidden="true">&rarr;</span></a>
+              <div class="spec-item-actions">
+                <a href="${href}" class="spec-item-link">Details &amp; 3D <span aria-hidden="true">&rarr;</span></a>
+                <button type="button" class="btn-quote-add" data-add-quote="${product.id}" data-quote-name="${esc(product.name)}" aria-pressed="false">+ Add to Quote List</button>
+              </div>
             </div>
           </article>`;
 }
@@ -470,6 +580,11 @@ const localBusinessSchema = {
     postalCode: "700013",
     addressCountry: "IN"
   },
+  geo: {
+    "@type": "GeoCoordinates",
+    latitude: 22.5651,
+    longitude: 88.3533
+  },
   areaServed: [
     { "@type": "City", name: "Kolkata" },
     { "@type": "State", name: "West Bengal" },
@@ -499,8 +614,8 @@ function writeFile(relPath, content) {
 const indexHtml = `<!doctype html>
 <html lang="en">
 ${buildHead({
-  title: "Grand Hardware | Aluminium Profiles & Suppliers in Kolkata",
-  description: "Grand Hardware is Kolkata's trusted supplier of aluminium profiles, architectural sections, sliding tracks and hardware fittings since 1990. Authorised ALOM dealer at Grant Street.",
+  title: "Grand Hardware | Aluminium Supplier in Kolkata",
+  description: "Trusted supplier of aluminium profiles, sections, sliding tracks and hardware fittings in Kolkata since 1990. Authorised ALOM dealer on Grant Street.",
   canonical: `${SITE_URL}/`,
   schema: { "@context": "https://schema.org", "@graph": [localBusinessSchema, websiteSchema] }
 })}
@@ -724,24 +839,40 @@ const hardwareList = PRODUCTS_DATA.filter((p) => p.category === "Hardware Fittin
 
 const catalogSchema = {
   "@context": "https://schema.org",
-  "@type": "CollectionPage",
-  name: "Grand Hardware Aluminium Sections & Profiles Catalog",
-  url: `${SITE_URL}/products.html`,
-  description: "Complete catalog of aluminium sections, door and window profiles, sliding tracks and hardware fittings in Kolkata.",
-  breadcrumb: {
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
-      { "@type": "ListItem", position: 2, name: "Products", item: `${SITE_URL}/products.html` }
-    ]
-  }
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      name: "Grand Hardware Aluminium Sections & Profiles Catalog",
+      url: `${SITE_URL}/products.html`,
+      description: "Complete catalog of aluminium sections, door and window profiles, sliding tracks and hardware fittings in Kolkata.",
+      mainEntity: {
+        "@type": "ItemList",
+        numberOfItems: PRODUCTS_DATA.length,
+        itemListElement: PRODUCTS_DATA.map((p, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          name: p.name,
+          url: `${SITE_URL}/products/${p.slug}.html`,
+          image: `${SITE_URL}/${p.image}`
+        }))
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+        { "@type": "ListItem", position: 2, name: "Products", item: `${SITE_URL}/products.html` }
+      ]
+    },
+    buildFaqSchema()
+  ]
 };
 
 const productsHtml = `<!doctype html>
 <html lang="en">
 ${buildHead({
-  title: "Aluminium Sections, Profiles & Hardware Catalog | Grand Hardware",
-  description: "Explore all 17 listed aluminium sections, sliding window tracks, EURO profiles, angles, square tubes, door systems and hardware fittings at Grand Hardware, Kolkata.",
+  title: "Aluminium Profiles & Hardware Catalog | Grand Hardware",
+  description: "Browse 17 aluminium sections, sliding tracks, EURO profiles, angles, tubes, door systems and hardware fittings stocked in Kolkata. Request bulk quotes.",
   canonical: `${SITE_URL}/products.html`,
   schema: catalogSchema
 })}
@@ -887,6 +1018,7 @@ ${hardwareList
       </div>
     </section>
 
+${buildFaqSection("Catalog FAQ", "Ordering aluminium & hardware in Kolkata")}
     <section class="section section--dark" id="contact">
 ${buildContactPanel()}
       <div class="container" style="margin-top:28px">
@@ -895,6 +1027,7 @@ ${buildContactPanel()}
     </section>
   </main>
 ${buildQuoteModal()}
+${buildQuoteListDrawer()}
 ${buildFooter()}
 ${buildMascot("", "Use the search bar or category divisions above to filter profiles. Click any item for an interactive 3D preview!")}
   <script src="products-data.js"></script>
@@ -948,7 +1081,13 @@ for (const product of PRODUCTS_DATA) {
   const base = "../";
   const canonical = `${SITE_URL}/products/${product.slug}.html`;
   const related = getRelatedProducts(product.id, 4);
-  const metaDesc = `${product.name} at Grand Hardware Kolkata. ${product.shortDesc} Enquire for availability, finishes and bulk pricing.`.slice(0, 160);
+  const productTitle = product.id === "door-window-profiles"
+    ? "Door & Window Aluminium Profiles | Grand Hardware"
+    : `${product.name} | Grand Hardware Kolkata`;
+  const metaDesc = trimMetaDesc(
+    `${product.name} in Kolkata at Grand Hardware. ${product.shortDesc} Enquire for availability & bulk quotes.`,
+    155
+  );
   const productSchema = {
     "@context": "https://schema.org",
     "@graph": [
@@ -982,12 +1121,15 @@ for (const product of PRODUCTS_DATA) {
   const pageHtml = `<!doctype html>
 <html lang="en">
 ${buildHead({
-  title: `${product.name} | Grand Hardware Kolkata`,
+  title: productTitle,
   description: metaDesc,
   canonical,
   base,
   ogType: "product",
   ogImage: `${SITE_URL}/${product.image}`,
+  ogImageWidth: product.imageWidth,
+  ogImageHeight: product.imageHeight,
+  ogImageAlt: product.alt,
   schema: productSchema
 })}
 <body data-base="../" data-product-id="${product.id}">
@@ -1022,6 +1164,7 @@ ${viewerBlock(product, base)}
           </div>
           <div class="detail-actions">
             <button type="button" class="btn btn-primary" id="detailQuoteBtn">Request a Quote</button>
+            <button type="button" class="btn btn-outline" id="detailAddQuoteBtn" style="grid-column:1/-1" data-add-quote="${product.id}" data-quote-name="${esc(product.name)}" aria-pressed="false">+ Add to Quote List</button>
             <a class="btn btn-whatsapp" id="detailWhatsappLink" href="https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(`Hello Grand Hardware, I am interested in ${product.name}. Please share availability and pricing details.`)}" target="_blank" rel="noopener">
               <img class="icon" src="${base}assets/icons/whatsapp.svg" width="18" height="18" alt="">WhatsApp Enquiry
             </a>
@@ -1094,6 +1237,7 @@ ${buildContactPanel(base)}
     </section>
   </main>
 ${buildQuoteModal(base)}
+${buildQuoteListDrawer(base)}
 ${buildFooter(base)}
 ${buildMascot(base, `Viewing ${product.name}. Rotate the 3D preview, switch to Photo mode, or send a WhatsApp enquiry directly.`)}
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
@@ -1144,6 +1288,7 @@ ${viewerBlock(defaultProd, "")}
           </div>
           <div class="detail-actions">
             <button type="button" class="btn btn-primary" id="detailQuoteBtn">Request a Quote</button>
+            <button type="button" class="btn btn-outline" id="detailAddQuoteBtn" style="grid-column:1/-1" data-add-quote="${defaultProd.id}" data-quote-name="${esc(defaultProd.name)}" aria-pressed="false">+ Add to Quote List</button>
             <a class="btn btn-whatsapp" id="detailWhatsappLink" href="https://wa.me/${SITE_CONFIG.whatsappNumber}" target="_blank" rel="noopener">
               <img class="icon" src="assets/icons/whatsapp.svg" width="18" height="18" alt="">WhatsApp Enquiry
             </a>
@@ -1177,6 +1322,7 @@ ${viewerBlock(defaultProd, "")}
     <section class="section section--dark" id="contact">${buildContactPanel()}</section>
   </main>
 ${buildQuoteModal()}
+${buildQuoteListDrawer()}
 ${buildFooter()}
 ${buildMascot("", "Need exact sizes or bulk availability? Tap WhatsApp Enquiry to reach our Grant Street counter.")}
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
@@ -1194,15 +1340,25 @@ writeFile("product-detail.html", legacyDetailHtml);
 const aboutHtml = `<!doctype html>
 <html lang="en">
 ${buildHead({
-  title: "About Us | Grand Hardware — Aluminium Supplier in Kolkata",
-  description: "Learn about Grand Hardware at 37 Grant Street, Kolkata — an authorised ALOM Extrusions dealer supplying aluminium profiles, sections and hardware fittings since 1990.",
+  title: "About Us | Grand Hardware — Aluminium Supplier Kolkata",
+  description: "Grand Hardware on Grant Street, Kolkata — authorised ALOM Extrusions dealer supplying aluminium sections, profiles and hardware fittings since 1990.",
   canonical: `${SITE_URL}/about.html`,
   schema: {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
-      { "@type": "ListItem", position: 2, name: "About Us", item: `${SITE_URL}/about.html` }
+    "@graph": [
+      {
+        "@type": "AboutPage",
+        name: "About Grand Hardware",
+        url: `${SITE_URL}/about.html`,
+        mainEntity: { "@type": "HardwareStore", name: "Grand Hardware", url: `${SITE_URL}/` }
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+          { "@type": "ListItem", position: 2, name: "About Us", item: `${SITE_URL}/about.html` }
+        ]
+      }
     ]
   }
 })}
@@ -1315,7 +1471,7 @@ const reviewsHtml = `<!doctype html>
 <html lang="en">
 ${buildHead({
   title: "Google Reviews | Grand Hardware Kolkata",
-  description: "Read genuine customer reviews of Grand Hardware (37 Grant Street, Kolkata) on our official Google Reviews page. Zero placeholder or fabricated testimonials.",
+  description: "Read genuine 5-star customer reviews of Grand Hardware at 37 Grant Street, Chandni Chowk, Kolkata directly from our official Google Business listing.",
   canonical: `${SITE_URL}/reviews.html`,
   schema: {
     "@context": "https://schema.org",
@@ -1333,7 +1489,7 @@ ${buildHeader("reviews")}
       <div class="container">
         <p class="eyebrow eyebrow--light">Authentic Feedback</p>
         <h1>Read Our Google Reviews</h1>
-        <p>We removed all sample and placeholder testimonials from our website so visitors can verify real customer feedback directly on Google.</p>
+        <p>Verified customer feedback from homeowners, fabricators and local buyers visiting Grand Hardware near Chandni Chowk and Grant Street, Kolkata.</p>
       </div>
     </section>
 
@@ -1362,11 +1518,16 @@ const contactHtml = `<!doctype html>
 <html lang="en">
 ${buildHead({
   title: "Contact Grand Hardware | 37 Grant Street, Kolkata",
-  description: "Contact Grand Hardware at 37 Grant Street, Dharmatala, Kolkata 700013 for aluminium profiles, sections and wholesale hardware enquiries. Call or WhatsApp +91 82405 22314.",
+  description: "Visit Grand Hardware at 37 Grant Street, Dharmatala, Kolkata 700013 or call/WhatsApp +91 82405 22314 for aluminium profiles and wholesale quotes.",
   canonical: `${SITE_URL}/contact.html`,
   schema: {
     "@context": "https://schema.org",
     "@graph": [
+      {
+        "@type": "ContactPage",
+        name: "Contact Grand Hardware",
+        url: `${SITE_URL}/contact.html`
+      },
       localBusinessSchema,
       {
         "@type": "BreadcrumbList",
@@ -1374,7 +1535,8 @@ ${buildHead({
           { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
           { "@type": "ListItem", position: 2, name: "Contact", item: `${SITE_URL}/contact.html` }
         ]
-      }
+      },
+      buildFaqSchema()
     ]
   }
 })}
@@ -1461,6 +1623,7 @@ ${buildHeader("contact")}
         </div>
       </div>
     </section>
+${buildFaqSection("Quick Answers", "Helpful info before you visit or enquire")}
   </main>
 ${buildFooter()}
 ${buildMascot("", "Fill out the quote form for instant WhatsApp or email formatting — we're happy to help with quantities.")}
@@ -1511,35 +1674,62 @@ writeFile(
   "robots.txt",
   `User-agent: *
 Allow: /
+Disallow: /scripts/
 
 Sitemap: ${SITE_URL}/sitemap.xml
 `
 );
 
 const sitemapUrls = [
-  { loc: `${SITE_URL}/`, priority: "1.0", changefreq: "weekly" },
-  { loc: `${SITE_URL}/products.html`, priority: "0.9", changefreq: "weekly" },
-  { loc: `${SITE_URL}/about.html`, priority: "0.7", changefreq: "monthly" },
-  { loc: `${SITE_URL}/reviews.html`, priority: "0.7", changefreq: "monthly" },
-  { loc: `${SITE_URL}/contact.html`, priority: "0.8", changefreq: "monthly" },
+  {
+    loc: `${SITE_URL}/`,
+    priority: "1.0",
+    changefreq: "weekly",
+    images: [
+      { loc: `${SITE_URL}/assets/images/editorial-architectural-facade.webp`, title: "Architectural aluminium sliding window facade" },
+      { loc: `${SITE_URL}/assets/images/grand-hardware-shopfront-kolkata.webp`, title: "Grand Hardware storefront at 37 Grant Street Kolkata" },
+      { loc: `${SITE_URL}/assets/images/grand-hardware-aluminium-stock.webp`, title: "Grand Hardware stacked aluminium profiles stock" }
+    ]
+  },
+  { loc: `${SITE_URL}/products.html`, priority: "0.9", changefreq: "weekly", images: [] },
+  {
+    loc: `${SITE_URL}/about.html`,
+    priority: "0.7",
+    changefreq: "monthly",
+    images: [
+      { loc: `${SITE_URL}/assets/images/grand-hardware-shopfront-kolkata.webp`, title: "Grand Hardware ALOM authorised dealer storefront" }
+    ]
+  },
+  { loc: `${SITE_URL}/reviews.html`, priority: "0.7", changefreq: "monthly", images: [] },
+  { loc: `${SITE_URL}/contact.html`, priority: "0.8", changefreq: "monthly", images: [] },
   ...PRODUCTS_DATA.map((p) => ({
     loc: `${SITE_URL}/products/${p.slug}.html`,
     priority: "0.8",
-    changefreq: "monthly"
+    changefreq: "monthly",
+    images: [{ loc: `${SITE_URL}/${p.image}`, title: p.name }]
   }))
 ];
 
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${sitemapUrls
-  .map(
-    (u) => `  <url>
+  .map((u) => {
+    const imgs = (u.images || [])
+      .map(
+        (img) => `    <image:image>
+      <image:loc>${esc(img.loc)}</image:loc>
+      <image:title>${esc(img.title)}</image:title>
+    </image:image>`
+      )
+      .join("\n");
+    return `  <url>
     <loc>${u.loc}</loc>
     <lastmod>${LASTMOD}</lastmod>
     <changefreq>${u.changefreq}</changefreq>
-    <priority>${u.priority}</priority>
-  </url>`
-  )
+    <priority>${u.priority}</priority>${imgs ? "\n" + imgs : ""}
+  </url>`;
+  })
   .join("\n")}
 </urlset>
 `;

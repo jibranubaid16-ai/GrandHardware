@@ -42,6 +42,12 @@ document.addEventListener('DOMContentLoaded', () => {
     if (canvasEl) {
       canvasEl.setAttribute('aria-label', `Interactive 3D extrusion preview of ${product.name}`);
     }
+    const addQuoteBtn = document.getElementById('detailAddQuoteBtn');
+    if (addQuoteBtn) {
+      addQuoteBtn.dataset.addQuote = product.id;
+      addQuoteBtn.dataset.quoteName = product.name;
+      if (window.syncQuoteListUI) window.syncQuoteListUI();
+    }
 
     const appList = document.getElementById('applicationsList');
     if (appList && product.applications) {

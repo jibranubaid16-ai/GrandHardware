@@ -13,7 +13,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#14181E">
   <title>Aluminium Angle Section | Grand Hardware Kolkata</title>
-  <meta name="description" content="Aluminium Angle Section at Grand Hardware Kolkata. Standard L-shaped structural angle section for corner joints, brackets and general metalwork. Enquire for ava">
+  <meta name="description" content="Aluminium Angle Section in Kolkata at Grand Hardware. Standard L-shaped structural angle section for corner joints, brackets and general metalwork..">
   <link rel="canonical" href="https://grandhardware.in/products/angle.html">
 
   <!-- Open Graph -->
@@ -22,14 +22,18 @@
   <meta property="og:locale" content="en_IN">
   <meta property="og:url" content="https://grandhardware.in/products/angle.html">
   <meta property="og:title" content="Aluminium Angle Section | Grand Hardware Kolkata">
-  <meta property="og:description" content="Aluminium Angle Section at Grand Hardware Kolkata. Standard L-shaped structural angle section for corner joints, brackets and general metalwork. Enquire for ava">
+  <meta property="og:description" content="Aluminium Angle Section in Kolkata at Grand Hardware. Standard L-shaped structural angle section for corner joints, brackets and general metalwork..">
   <meta property="og:image" content="https://grandhardware.in/assets/images/products/aluminium-angles-tubes.webp">
+  <meta property="og:image:width" content="900">
+  <meta property="og:image:height" content="676">
+  <meta property="og:image:alt" content="Brushed silver 90-degree aluminium L-angle sections alongside square tubes and U-channels">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Aluminium Angle Section | Grand Hardware Kolkata">
-  <meta name="twitter:description" content="Aluminium Angle Section at Grand Hardware Kolkata. Standard L-shaped structural angle section for corner joints, brackets and general metalwork. Enquire for ava">
+  <meta name="twitter:description" content="Aluminium Angle Section in Kolkata at Grand Hardware. Standard L-shaped structural angle section for corner joints, brackets and general metalwork..">
   <meta name="twitter:image" content="https://grandhardware.in/assets/images/products/aluminium-angles-tubes.webp">
+  <meta name="twitter:image:alt" content="Brushed silver 90-degree aluminium L-angle sections alongside square tubes and U-channels">
 
   <!-- Geo Metadata -->
   <meta name="geo.region" content="IN-WB">
@@ -205,6 +209,7 @@
           </div>
           <div class="detail-actions">
             <button type="button" class="btn btn-primary" id="detailQuoteBtn">Request a Quote</button>
+            <button type="button" class="btn btn-outline" id="detailAddQuoteBtn" style="grid-column:1/-1" data-add-quote="angle" data-quote-name="Aluminium Angle Section" aria-pressed="false">+ Add to Quote List</button>
             <a class="btn btn-whatsapp" id="detailWhatsappLink" href="https://wa.me/918240522314?text=Hello%20Grand%20Hardware%2C%20I%20am%20interested%20in%20Aluminium%20Angle%20Section.%20Please%20share%20availability%20and%20pricing%20details." target="_blank" rel="noopener">
               <img class="icon" src="../assets/icons/whatsapp.svg" width="18" height="18" alt="">WhatsApp Enquiry
             </a>
@@ -411,6 +416,41 @@
           <button class="btn btn-outline" type="button" data-modal-submit="email">
             <img class="icon" src="../assets/icons/gmail.svg" width="18" height="18" alt="">Send via Email
           </button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <button type="button" id="quoteListPill" class="quote-list-pill" hidden aria-label="Open quote enquiry list">
+    <span>Quote List</span>
+    <span class="quote-list-badge" id="quoteListCount">0</span>
+  </button>
+  <div id="quoteListModal" class="modal-overlay" aria-hidden="true">
+    <div class="modal-container" role="dialog" aria-modal="true" aria-labelledby="quoteListTitle">
+      <button class="modal-close" id="closeQuoteListBtn" type="button" aria-label="Close quote list">&times;</button>
+      <div class="modal-header">
+        <p class="eyebrow">Multi-Item Enquiry</p>
+        <h3 id="quoteListTitle">Your Quote List</h3>
+        <p>Add optional lengths or quantities for each selected item, then send one consolidated enquiry on WhatsApp or email.</p>
+      </div>
+      <ul class="quote-drawer-items" id="quoteListItems"></ul>
+      <form class="contact-form modal-form" id="quoteListForm">
+        <label>Your Name
+          <input name="name" type="text" placeholder="e.g. Rajesh Mondal" autocomplete="name" required>
+        </label>
+        <label>Phone / WhatsApp
+          <input name="phone" type="tel" placeholder="+91 98765 43210" autocomplete="tel" required>
+        </label>
+        <label class="full-width">Notes (Finish / Delivery Location)
+          <input name="notes" type="text" placeholder="Optional finish, thickness or delivery city...">
+        </label>
+        <div class="contact-actions">
+          <button class="btn btn-whatsapp" type="button" data-list-submit="whatsapp">
+            <img class="icon" src="../assets/icons/whatsapp.svg" width="18" height="18" alt="">Send List on WhatsApp
+          </button>
+          <button class="btn btn-outline" type="button" data-list-submit="email">
+            <img class="icon" src="../assets/icons/gmail.svg" width="18" height="18" alt="">Send via Email
+          </button>
+          <button class="btn btn-outline btn-sm" type="button" id="clearQuoteListBtn">Clear List</button>
         </div>
       </form>
     </div>

@@ -4,6 +4,22 @@ Ongoing log of audits, technical SEO fixes, structured data upgrades, performanc
 
 ---
 
+## 2026-12-25 — Local Content Hub & Quote List Coverage Sprint
+
+### Audit Findings Identified
+1. **Workspace recovery note:** Local folder `c:\Users\jibra\Downloads\remake` was missing on disk (blocking automated 2 PM cron runs after `2026-12-22`); restored cleanly from `origin/main` @ `55f9c0e`.
+2. **Missing local informational landing page:** The site had no evergreen buying/selection guide targeting high-intent Kolkata searches (Grant Street, Chandni Chowk, sliding window sections, anodized vs powder-coated finishes, preparing a cutting list).
+3. **Incomplete Quote List coverage:** On `products.html`, only the 12 Aluminium Sections cards had `+ Add to Quote List`; the 3 Door & Window showcase cards and 2 Hardware panels were missing quick-add buttons.
+4. **Hardening:** External footer/guide links can consistently use `rel="noopener noreferrer"`.
+
+### Implemented Improvements
+- **New Local SEO Guide (`kolkata-aluminium-guide.html`):** Published a focused, zero-fluff buyer's guide covering sliding window extrusions (Top, Bottom, Runner, Inter Lock, EURO), structural/partition sections, surface finishes, and preparing an enquiry list for 37 Grant Street / Chandni Chowk — with `Article`, `BreadcrumbList`, and `FAQPage` JSON-LD schema plus deep internal links into product pages.
+- **Internal Linking & Discovery:** Linked `kolkata-aluminium-guide.html` from the footer on every page, `products.html`, all 17 `products/*.html` pages, `sitemap.xml` (now **23 URLs** + image sitemap, `lastmod: 2026-12-25`), and `llms.txt`.
+- **Complete Quote List Coverage:** Added `+ Add to Quote List` toggle buttons beneath all 3 Door & Window showcase cards and 2 Hardware panels on `products.html` (now all **17/17** catalog items are quotable in one click).
+- **Security/Link Hygiene:** Updated footer Google Reviews link to `rel="noopener noreferrer"`.
+
+---
+
 ## 2026-12-22 — Daily SEO & Wholesale UX Sprint
 
 ### Audit Findings Identified

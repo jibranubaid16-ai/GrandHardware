@@ -14,7 +14,7 @@ const require = createRequire(import.meta.url);
 const { SITE_CONFIG, PRODUCTS_DATA, getRelatedProducts } = require("../products-data.js");
 
 const SITE_URL = "https://grandhardware.in";
-const LASTMOD = "2026-12-22";
+const LASTMOD = "2026-12-25";
 const GA4_ID = "G-HH9H60R9M6";
 const OG_IMAGE = `${SITE_URL}/assets/images/grand-hardware-og.jpg`;
 const OG_IMAGE_ALT = "Grand Hardware — Aluminium profiles, architectural sections and hardware fittings in Kolkata";
@@ -191,7 +191,8 @@ function buildFooter(base = "") {
             <li><a href="${base}index.html">Home</a></li>
             <li><a href="${base}about.html">About Us</a></li>
             <li><a href="${base}products.html">Products Catalog</a></li>
-            <li><a href="${GOOGLE_REVIEWS_URL}" target="_blank" rel="noopener">Google Reviews</a></li>
+            <li><a href="${base}kolkata-aluminium-guide.html">Aluminium Buying Guide</a></li>
+            <li><a href="${GOOGLE_REVIEWS_URL}" target="_blank" rel="noopener noreferrer">Google Reviews</a></li>
             <li><a href="${base}contact.html">Contact &amp; Enquiry</a></li>
           </ul>
         </div>
@@ -957,15 +958,18 @@ ${sectionsList.map((p, idx) => buildSpecRowCard(p, idx)).join("\n")}
             <div class="showcase-trio">
 ${doorsList
   .map(
-    (p) => `              <a class="showcase-card" href="products/${p.slug}.html">
-                <img src="${p.image}" alt="${esc(p.alt)}" width="${p.imageWidth}" height="${p.imageHeight}" loading="lazy" decoding="async">
-                <div class="showcase-card-body">
-                  <span class="bento-kicker">${esc(p.category)}</span>
-                  <h3>${esc(p.name)}</h3>
-                  <p>${esc(p.shortDesc)}</p>
-                  <span class="bento-cta">Inspect System &rarr;</span>
-                </div>
-              </a>`
+    (p) => `              <div class="showcase-card-wrap">
+                <a class="showcase-card" href="products/${p.slug}.html">
+                  <img src="${p.image}" alt="${esc(p.alt)}" width="${p.imageWidth}" height="${p.imageHeight}" loading="lazy" decoding="async">
+                  <div class="showcase-card-body">
+                    <span class="bento-kicker">${esc(p.category)}</span>
+                    <h3>${esc(p.name)}</h3>
+                    <p>${esc(p.shortDesc)}</p>
+                    <span class="bento-cta">Inspect System &rarr;</span>
+                  </div>
+                </a>
+                <button type="button" class="btn-quote-add" style="align-self:flex-start" data-add-quote="${p.id}" data-quote-name="${esc(p.name)}" aria-pressed="false">+ Add to Quote List</button>
+              </div>`
   )
   .join("\n")}
             </div>
@@ -979,18 +983,25 @@ ${doorsList
             <div class="hardware-duo">
 ${hardwareList
   .map(
-    (p) => `              <a class="hardware-panel" href="products/${p.slug}.html">
-                <img src="${p.image}" alt="${esc(p.alt)}" width="${p.imageWidth}" height="${p.imageHeight}" loading="lazy" decoding="async">
-                <div class="hardware-panel-body">
-                  <span class="bento-kicker">${esc(p.category)}</span>
-                  <h3>${esc(p.name)}</h3>
-                  <p>${esc(p.shortDesc)}</p>
-                  <span class="bento-cta">Explore Details &rarr;</span>
-                </div>
-              </a>`
+    (p) => `              <div class="hardware-panel-wrap">
+                <a class="hardware-panel" href="products/${p.slug}.html">
+                  <img src="${p.image}" alt="${esc(p.alt)}" width="${p.imageWidth}" height="${p.imageHeight}" loading="lazy" decoding="async">
+                  <div class="hardware-panel-body">
+                    <span class="bento-kicker">${esc(p.category)}</span>
+                    <h3>${esc(p.name)}</h3>
+                    <p>${esc(p.shortDesc)}</p>
+                    <span class="bento-cta">Explore Details &rarr;</span>
+                  </div>
+                </a>
+                <button type="button" class="btn-quote-add" style="align-self:flex-start" data-add-quote="${p.id}" data-quote-name="${esc(p.name)}" aria-pressed="false">+ Add to Quote List</button>
+              </div>`
   )
   .join("\n")}
             </div>
+          </div>
+          <div class="guide-crosslink">
+            <p><strong>Need help choosing?</strong> Compare sliding window sections, finishes and tips for buying aluminium in Grant Street &amp; Chandni Chowk.</p>
+            <a href="kolkata-aluminium-guide.html">Read Kolkata Buying Guide &rarr;</a>
           </div>
         </div>
 
@@ -1200,6 +1211,10 @@ ${product.applications.map((a) => `              <li><span class="check-icon" ar
             <ul class="feature-checklist">
 ${product.features.map((f) => `              <li><span class="check-icon" aria-hidden="true">&#10003;</span><span>${esc(f)}</span></li>`).join("\n")}
             </ul>
+          </div>
+          <div class="guide-crosslink">
+            <p>Comparing tracks, angles, or finishes for a Kolkata project?</p>
+            <a href="${base}kolkata-aluminium-guide.html">Read the Aluminium Selection Guide &rarr;</a>
           </div>
         </div>
         <aside class="specs-card">
@@ -1668,7 +1683,183 @@ ${buildMascot("", "Let's get you back on track — jump to Home or Products from
 writeFile("404.html", notFoundHtml);
 
 // --------------------------------------------------------------------------
-// 8. ROBOTS.TXT & SITEMAP.XML
+// 8. KOLKATA-ALUMINIUM-GUIDE.HTML — Local SEO Buying & Selection Guide
+// --------------------------------------------------------------------------
+const guideSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      headline: "Aluminium Profiles & Hardware Buying Guide for Kolkata",
+      description: "Practical guide to choosing sliding window aluminium sections, partition profiles, finishes and fittings in Grant Street & Chandni Chowk, Kolkata.",
+      datePublished: "2026-12-25",
+      dateModified: LASTMOD,
+      mainEntityOfPage: `${SITE_URL}/kolkata-aluminium-guide.html`,
+      image: OG_IMAGE,
+      author: { "@type": "Organization", name: "Grand Hardware", url: `${SITE_URL}/` },
+      publisher: {
+        "@type": "Organization",
+        name: "Grand Hardware",
+        url: `${SITE_URL}/`,
+        logo: { "@type": "ImageObject", url: `${SITE_URL}/assets/icons/icon-512.png` }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+        { "@type": "ListItem", position: 2, name: "Kolkata Aluminium Guide", item: `${SITE_URL}/kolkata-aluminium-guide.html` }
+      ]
+    },
+    buildFaqSchema()
+  ]
+};
+
+const guideHtml = `<!doctype html>
+<html lang="en">
+${buildHead({
+  title: "Kolkata Aluminium Buying Guide | Grand Hardware",
+  description: "Practical guide to choosing aluminium sections, sliding tracks, finishes and hardware fittings at Grant Street and Chandni Chowk, Kolkata.",
+  canonical: `${SITE_URL}/kolkata-aluminium-guide.html`,
+  ogType: "article",
+  schema: guideSchema
+})}
+<body>
+${buildHeader("")}
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow eyebrow--light">Local Buyer&rsquo;s Guide &middot; Kolkata</p>
+        <h1>Choosing Aluminium Profiles &amp; Hardware in Kolkata</h1>
+        <p>A straightforward reference for homeowners, fabricators and contractors sourcing architectural aluminium sections near Grant Street, Dharmatala and Chandni Chowk.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container guide-layout">
+        <article class="guide-article">
+          <section id="sliding-sections">
+            <p class="eyebrow">01 &middot; Sliding Windows &amp; Doors</p>
+            <h2>Core aluminium sections used in sliding frames</h2>
+            <p>A standard sliding window or balcony door relies on matched extrusions working together with rollers and gaskets. Ordering mismatched rails or stiles leads to rattling panels and premature wheel wear.</p>
+            <div class="guide-table-wrap">
+              <table class="guide-table">
+                <thead>
+                  <tr>
+                    <th>Profile</th>
+                    <th>Role in Assembly</th>
+                    <th>Catalog Link</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Top Section</strong></td>
+                    <td>Upper guide rail retaining the sliding sash aligned along the header.</td>
+                    <td><a href="products/top-section.html">View Top Section &rarr;</a></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Bottom Section</strong></td>
+                    <td>Load-bearing lower track with internal groove for roller wheels.</td>
+                    <td><a href="products/bottom-section.html">View Bottom Section &rarr;</a></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Runner Section</strong></td>
+                    <td>Dual-channel guide supporting multi-panel doors, partitions and wardrobes.</td>
+                    <td><a href="products/runner.html">View Runner &rarr;</a></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Inter Lock Section</strong></td>
+                    <td>Vertical meeting stile engaging panels for dust, wind and rain sealing.</td>
+                    <td><a href="products/inter-lock.html">View Inter Lock &rarr;</a></td>
+                  </tr>
+                  <tr>
+                    <td><strong>EURO Section</strong></td>
+                    <td>Euro-groove casement framing supporting multi-point locks and sealing.</td>
+                    <td><a href="products/euro-section.html">View EURO Section &rarr;</a></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Pair track extrusions with matching rollers, locks and friction stays from our <a href="products/hardware-fittings.html">Aluminium Hardware Fittings</a> range, or explore complete <a href="products/sliding-profiles.html">2-track and 3-track sliding profiles</a>.</p>
+          </section>
+
+          <section id="structural-profiles">
+            <p class="eyebrow">02 &middot; Partitions &amp; Fabrication</p>
+            <h2>Structural sections for offices, cabins and shops</h2>
+            <p>Commercial interiors, office cabins and fabrication workshops across Kolkata typically rely on rigid framing extrusions that hold glass panes or composite panels cleanly:</p>
+            <ul>
+              <li><a href="products/muslim.html">Muslim Section</a> &mdash; widely used across India for glass office partitions, door mullions and ACP framing.</li>
+              <li><a href="products/a-section.html">A Section</a> &mdash; mullion joint and framing reinforcement profile for clean glazing lines.</li>
+              <li><a href="products/square-tube.html">Aluminium Square Tube</a> &mdash; hollow box section for uprights, racks, workbenches and partition grids.</li>
+              <li><a href="products/angle.html">Aluminium Angle Section</a> &mdash; 90-degree L-profile for corner brackets, edging and structural support.</li>
+              <li><a href="products/aluminium-channels.html">Aluminium Channels</a> &amp; <a href="products/t-clip.html">T-Clip Section</a> &mdash; edge capping, glass retention and trim work.</li>
+            </ul>
+            <p>For modular home interiors, explore dark anodized glass cabinet shutters and profile handles under <a href="products/kitchen-fittings.html">Kitchen Storage Fittings</a>.</p>
+          </section>
+
+          <section id="finishes">
+            <p class="eyebrow">03 &middot; Surface Finishes</p>
+            <h2>Comparing mill, anodized and powder-coated finishes</h2>
+            <p>Kolkata&rsquo;s monsoon humidity makes surface finish an important practical decision for exterior windows and balcony doors. Always confirm finish availability with our Grant Street counter before finalising your order:</p>
+            <ul>
+              <li><strong>Mill Finish:</strong> Natural extruded aluminium surface without coating &mdash; commonly used inside concealed framing or industrial builds before secondary coating.</li>
+              <li><strong>Anodized Finish:</strong> Electrochemical metallic finish that resists everyday surface oxidation while keeping a clean architectural sheen.</li>
+              <li><strong>Powder-Coated Finish:</strong> Baked colour coating offering broad design flexibility for modern residential exteriors and dark window frames.</li>
+            </ul>
+          </section>
+
+          <section id="grant-street-market">
+            <p class="eyebrow">04 &middot; Sourcing in Kolkata</p>
+            <h2>How to prepare your enquiry for a faster quote</h2>
+            <p>Before visiting <strong>37 Grant Street</strong> (near Elite Cinema, opposite Hotel Heera, beside the Chandni Chowk market in Dharmatala), preparing a quick list helps our team check stock and matching hardware right away:</p>
+            <ul>
+              <li>Note each <strong>profile name or photo</strong> (or add items directly using our <a href="products.html">Products Catalog Quote List</a>).</li>
+              <li>Share approximate <strong>opening sizes, required lengths or quantities</strong>.</li>
+              <li>Mention whether the project is a <strong>single home replacement</strong> or a <strong>bulk/wholesale order</strong>.</li>
+              <li>Include your preferred <strong>finish</strong> and delivery city (we support Kolkata, West Bengal and Pan-India dispatch).</li>
+            </ul>
+            <p>As an authorised dealer of <strong>ALOM Extrusions Limited</strong> serving Kolkata since 1990, Grand Hardware confirms live pricing, wall thicknesses and stock directly via <a href="https://wa.me/${SITE_CONFIG.whatsappNumber}" target="_blank" rel="noopener noreferrer">WhatsApp</a> or phone (<a href="tel:${SITE_CONFIG.phoneRaw}">${SITE_CONFIG.phoneDisplay}</a>).</p>
+          </section>
+        </article>
+
+        <aside class="guide-sidebar">
+          <nav class="guide-toc" aria-label="Guide contents">
+            <h3>In This Guide</h3>
+            <ul>
+              <li><a href="#sliding-sections">01 &middot; Sliding Window Sections</a></li>
+              <li><a href="#structural-profiles">02 &middot; Partitions &amp; Structural</a></li>
+              <li><a href="#finishes">03 &middot; Surface Finishes</a></li>
+              <li><a href="#grant-street-market">04 &middot; Preparing Your Enquiry</a></li>
+              <li><a href="#faq">05 &middot; Buyer FAQs</a></li>
+            </ul>
+          </nav>
+          <div class="guide-callout">
+            <h3>Have a cutting list ready?</h3>
+            <p>Send your measurements or selected items directly to our Grant Street desk for quick stock confirmation.</p>
+            <a class="btn btn-primary btn-block" href="products.html">Build Quote List &rarr;</a>
+            <a class="btn btn-whatsapp btn-block" style="margin-top:10px" href="https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent("Hello Grand Hardware, I have a question about choosing the right aluminium sections.")}" target="_blank" rel="noopener noreferrer">
+              <img class="icon" src="assets/icons/whatsapp.svg" width="18" height="18" alt="">WhatsApp Desk
+            </a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+${buildFaqSection("Common Questions", "Kolkata aluminium & wholesale FAQs")}
+    <section class="section section--dark" id="contact">
+${buildContactPanel()}
+    </section>
+  </main>
+${buildFooter()}
+${buildMascot("", "Use this guide to compare profiles, then tap Products to add everything you need to one Quote List.")}
+  <script src="script.js"></script>
+</body>
+</html>
+`;
+writeFile("kolkata-aluminium-guide.html", guideHtml);
+
+// --------------------------------------------------------------------------
+// 9. ROBOTS.TXT & SITEMAP.XML
 // --------------------------------------------------------------------------
 writeFile(
   "robots.txt",
@@ -1701,6 +1892,14 @@ const sitemapUrls = [
     ]
   },
   { loc: `${SITE_URL}/reviews.html`, priority: "0.7", changefreq: "monthly", images: [] },
+  {
+    loc: `${SITE_URL}/kolkata-aluminium-guide.html`,
+    priority: "0.8",
+    changefreq: "monthly",
+    images: [
+      { loc: `${SITE_URL}/assets/images/products/aluminium-track-profiles.webp`, title: "Sliding window aluminium track profiles guide" }
+    ]
+  },
   { loc: `${SITE_URL}/contact.html`, priority: "0.8", changefreq: "monthly", images: [] },
   ...PRODUCTS_DATA.map((p) => ({
     loc: `${SITE_URL}/products/${p.slug}.html`,

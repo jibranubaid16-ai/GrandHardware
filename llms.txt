@@ -11,6 +11,7 @@
 ## Core Pages
 - [Home](https://grandhardware.in/)
 - [Products Catalog (17 listed items)](https://grandhardware.in/products.html)
+- [Kolkata Aluminium Buying Guide](https://grandhardware.in/kolkata-aluminium-guide.html)
 - [About Us](https://grandhardware.in/about.html)
 - [Google Reviews](https://grandhardware.in/reviews.html)
 - [Contact & Quote](https://grandhardware.in/contact.html)

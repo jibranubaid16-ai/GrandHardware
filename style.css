@@ -4123,3 +4123,243 @@ h1, h2, h3, h4 {
     font-size: 14px;
   }
 }
+
+/* ==========================================================================
+   Quote Buttons on Showcase / Hardware Panels & Editorial Guide Page
+   ========================================================================== */
+
+.showcase-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+
+.showcase-card-wrap,
+.hardware-panel-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.btn-quote-add--dark {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: var(--white);
+}
+
+.btn-quote-add--dark:hover {
+  background: rgba(232, 166, 102, 0.18);
+  border-color: var(--accent-light);
+  color: var(--accent-light);
+}
+
+.btn-quote-add--dark.is-added {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--white);
+}
+
+.guide-crosslink {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 28px;
+  padding: 18px 22px;
+  border-radius: var(--radius-md);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+}
+
+.guide-crosslink p {
+  margin: 0;
+  color: var(--slate-700);
+  font-size: 14.5px;
+}
+
+.guide-crosslink a {
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.guide-crosslink a:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+}
+
+.guide-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 44px;
+  align-items: start;
+}
+
+.guide-article {
+  min-width: 0;
+}
+
+.guide-article section {
+  padding: 34px 0;
+  border-top: 1px solid var(--line);
+}
+
+.guide-article section:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.guide-article h2 {
+  font-size: clamp(24px, 3vw, 32px);
+  margin-bottom: 14px;
+}
+
+.guide-article h3 {
+  font-size: 19px;
+  margin: 22px 0 8px;
+}
+
+.guide-article p {
+  margin: 0 0 14px;
+  color: var(--slate-700);
+  font-size: 15.5px;
+  line-height: 1.72;
+}
+
+.guide-article ul {
+  margin: 0 0 16px;
+  padding-left: 20px;
+  color: var(--slate-700);
+  display: grid;
+  gap: 8px;
+}
+
+.guide-article a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.guide-article a:hover {
+  text-decoration: underline;
+}
+
+.guide-table-wrap {
+  overflow-x: auto;
+  margin: 18px 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--white);
+}
+
+.guide-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14.5px;
+  min-width: 520px;
+}
+
+.guide-table th,
+.guide-table td {
+  padding: 13px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--slate-100);
+  vertical-align: top;
+}
+
+.guide-table thead th {
+  background: var(--slate-950);
+  color: var(--white);
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.guide-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.guide-table td:last-child a {
+  white-space: nowrap;
+}
+
+.guide-sidebar {
+  position: sticky;
+  top: 96px;
+  display: grid;
+  gap: 18px;
+}
+
+.guide-toc {
+  padding: 22px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--accent);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.guide-toc h3 {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  color: var(--ink);
+}
+
+.guide-toc ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.guide-toc a {
+  display: block;
+  font-size: 13.5px;
+  color: var(--slate-700);
+  text-decoration: none;
+  padding: 3px 0;
+}
+
+.guide-toc a:hover {
+  color: var(--accent);
+}
+
+.guide-callout {
+  padding: 22px;
+  border-radius: var(--radius-md);
+  background: var(--slate-950);
+  color: var(--white);
+  border: 1px solid var(--slate-800);
+}
+
+.guide-callout h3 {
+  color: var(--accent-light);
+  font-size: 17px;
+  margin-bottom: 8px;
+}
+
+.guide-callout p {
+  margin: 0 0 16px;
+  font-size: 13.5px;
+  color: var(--slate-300);
+  line-height: 1.6;
+}
+
+@media (max-width: 960px) {
+  .guide-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .guide-sidebar {
+    position: static;
+  }
+}
